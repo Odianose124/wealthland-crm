@@ -2,6 +2,12 @@ import { useState } from "react";
 
 import PropertyStep from "./Steps/PropertyStep";
 import PersonalStep from "./Steps/PersonalStep";
+import NextOfKinStep from "./Steps/NextOfKinStep";
+import IdentificationStep from "./Steps/IdentificationStep";
+import SignatureStep from "./Steps/SignatureStep";
+import ReviewStep from "./Steps/ReviewStep";
+import SubmitStep from "./Steps/SubmitStep";
+import SuccessStep from "./Steps/SuccessStep";
 
 function MultiStepForm() {
   const [step, setStep] = useState(1);
@@ -67,14 +73,14 @@ const [formData, setFormData] = useState({
       <div className="mb-8">
 
         <div className="flex justify-between text-sm text-gray-500 mb-2">
-          <span>Step {step} of 7</span>
-          <span>{Math.round((step / 7) * 100)}%</span>
+          <span>Step {step} of 8</span>
+          <span>{Math.round((step / 8) * 100)}%</span>
         </div>
 
         <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
           <div
             className="h-full bg-green-700 transition-all duration-500"
-            style={{ width: `${(step / 7) * 100}%` }}
+            style={{ width: `${(step / 8) * 100}%` }}
           />
         </div>
 
@@ -94,6 +100,55 @@ const [formData, setFormData] = useState({
     prevStep={prevStep}
     formData={formData}
     setFormData={setFormData}
+  />
+)}
+
+{step === 3 && (
+  <NextOfKinStep
+    nextStep={nextStep}
+    prevStep={prevStep}
+    formData={formData}
+    setFormData={setFormData}
+  />
+)}
+
+{step === 4 && (
+  <IdentificationStep
+    nextStep={nextStep}
+    prevStep={prevStep}
+    formData={formData}
+    setFormData={setFormData}
+  />
+)}
+
+{step === 5 && (
+  <SignatureStep
+    nextStep={nextStep}
+    prevStep={prevStep}
+    formData={formData}
+    setFormData={setFormData}
+  />
+)}
+
+{step === 6 && (
+  <ReviewStep
+    nextStep={nextStep}
+    prevStep={prevStep}
+    formData={formData}
+  />
+)}
+
+{step === 7 && (
+  <SubmitStep
+    prevStep={prevStep}
+    nextStep={nextStep}
+    formData={formData}
+  />
+)}
+
+{step === 8 && (
+  <SuccessStep
+    formData={formData}
   />
 )}
 

@@ -1,11 +1,15 @@
+import abundance from "../assets/estates/abundance.jpg";
+
 const estates = [
   {
-    value: "abundance",
-    label: "The Abundance by Wealthland - Isiwo, Epe",
-  },
-  {
-    value: "future1",
-    label: "Coming Soon",
+    id: 1,
+    name: "The Abundance",
+    location: "Isiwo, Epe",
+    type: "Residential Estate",
+    status: "Available",
+    price: "₦5,000,000",
+    size: "300 SQM",
+    image: abundance,
   },
 ];
 

@@ -6,8 +6,11 @@ const connectDB = require("./config/db");
 
 const subscriberRoutes = require("./routes/subscriberRoutes");
 
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
+
+const authRoutes = require("./routes/authRoutes");
 
 
 connectDB();
@@ -24,6 +27,10 @@ app.use(
   "/api/subscribers",
   subscriberRoutes
 );
+
+app.use("/api/dashboard", dashboardRoutes);
+
+app.use("/api/auth", authRoutes);
 
 
 

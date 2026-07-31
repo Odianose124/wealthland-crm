@@ -65,7 +65,7 @@ function SubmitStep({
 
 
       const response = await fetch(
-        "http://localhost:5000/api/subscribers",
+  `${import.meta.env.VITE_API_URL}/subscribers`,
         {
 
           method: "POST",

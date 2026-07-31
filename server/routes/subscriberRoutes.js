@@ -6,10 +6,20 @@ const upload = require("../middleware/upload");
 
 const {
   createSubscriber,
+  getSubscribers,
 } = require("../controllers/subscriberController");
 
 
-// Create subscriber with files
+// ==========================
+// GET ALL SUBSCRIBERS
+// ==========================
+
+router.get("/", getSubscribers);
+
+
+// ==========================
+// CREATE SUBSCRIBER
+// ==========================
 
 router.post(
   "/",
@@ -18,12 +28,10 @@ router.post(
       name: "passport",
       maxCount: 1,
     },
-
     {
       name: "idCard",
       maxCount: 1,
     },
-
     {
       name: "signature",
       maxCount: 1,
@@ -31,6 +39,5 @@ router.post(
   ]),
   createSubscriber
 );
-
 
 module.exports = router;

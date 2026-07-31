@@ -10,6 +10,7 @@ import Dashboard from "./pages/Admin/Dashboard";
 import Subscribers from "./pages/Admin/Subscribers";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import SubscriberDetails from "./pages/Admin/SubscriberDetails";
 
 function App() {
   return (
@@ -23,6 +24,11 @@ function App() {
           path="/subscribe"
           element={<Subscribe />}
         />
+
+        <Route
+  path="subscribers/:id"
+  element={<SubscriberDetails />}
+/>
 
         <Route
           path="/login"

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Subscribers() {
+    const navigate = useNavigate();
   const [subscribers, setSubscribers] = useState([]);
   const [search, setSearch] = useState("");
 
@@ -80,9 +82,14 @@ function Subscribers() {
             {filteredSubscribers.map((subscriber) => (
 
               <tr
-                key={subscriber._id}
-                className="border-b hover:bg-gray-50"
-              >
+  key={subscriber._id}
+  onClick={() =>
+    navigate(
+      `/admin/subscribers/${subscriber._id}`
+    )
+  }
+  className="border-b hover:bg-green-50 cursor-pointer transition"
+>
 
                 <td className="p-4">
                   {subscriber.personal.firstName}{" "}

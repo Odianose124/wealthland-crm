@@ -7,6 +7,7 @@ const upload = require("../middleware/upload");
 const {
   createSubscriber,
   getSubscribers,
+  getSubscriber,
 } = require("../controllers/subscriberController");
 
 
@@ -15,6 +16,7 @@ const {
 // ==========================
 
 router.get("/", getSubscribers);
+router.get("/:id", getSubscriber);
 
 
 // ==========================

@@ -2,59 +2,138 @@ import { useState } from "react";
 
 import Button from "../../ui/Button";
 
+
 function SubmitStep({
   prevStep,
   nextStep,
   formData,
 }) {
 
+
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
 
-  const handleSubmit = () => {
 
-    setLoading(true);
+  const handleSubmit = async () => {
+
+    try {
+
+      setLoading(true);
 
 
-    // Temporary submission simulation
-    // Later this will connect to backend API
 
-    setTimeout(() => {
+      const form = new FormData();
 
-      console.log("SUBSCRIPTION DATA:", formData);
+
+
+      // Send all form information
+      form.append(
+        "data",
+        JSON.stringify(formData)
+      );
+
+
+
+      // Send passport file
+
+      if (
+        formData.identification.passport
+      ) {
+
+        form.append(
+          "passport",
+          formData.identification.passport
+        );
+
+      }
+
+
+
+      // Send ID card file
+
+      if (
+        formData.identification.idCard
+      ) {
+
+        form.append(
+          "idCard",
+          formData.identification.idCard
+        );
+
+      }
+
+
+
+      const response = await fetch(
+        "http://localhost:5000/api/subscribers",
+        {
+
+          method: "POST",
+
+          body: form,
+
+        }
+      );
+
+
+
+      const data =
+        await response.json();
+
+
+
+      if (data.success) {
+
+
+        console.log(
+          "SUBSCRIPTION SAVED:",
+          data
+        );
+
+
+        nextStep();
+
+
+
+      } else {
+
+
+        alert(
+          "Submission failed. Please try again."
+        );
+
+
+      }
+
+
+
+    } catch (error) {
+
+
+      console.error(
+        "SUBMISSION ERROR:",
+        error
+      );
+
+
+      alert(
+        "Unable to submit application. Check your server connection."
+      );
+
+
+
+    } finally {
+
 
       setLoading(false);
-nextStep();
 
-    }, 2000);
+
+    }
+
 
   };
 
 
-  if (submitted) {
-    return (
-      <div className="mt-12 text-center">
-
-        <div className="bg-green-50 rounded-3xl p-10 border border-green-200">
-
-          <h1 className="text-3xl font-bold text-green-800 mb-5">
-            🎉 Application Submitted Successfully
-          </h1>
-
-          <p className="text-gray-600">
-            Your estate subscription application has been received.
-          </p>
-
-          <p className="mt-4 font-semibold text-green-700">
-            Our team will review your information and contact you shortly.
-          </p>
-
-        </div>
-
-      </div>
-    );
-  }
 
 
   return (
@@ -76,11 +155,16 @@ nextStep();
       </div>
 
 
+
       <div className="flex justify-between mt-10">
 
+
         <Button onClick={prevStep}>
+
           Back
+
         </Button>
+
 
 
         <Button onClick={handleSubmit}>
@@ -91,11 +175,13 @@ nextStep();
 
         </Button>
 
+
       </div>
 
 
     </div>
   );
 }
+
 
 export default SubmitStep;

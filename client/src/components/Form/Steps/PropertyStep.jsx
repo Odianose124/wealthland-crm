@@ -14,45 +14,68 @@ function PropertyStep({
   setFormData,
 }) {
   return (
-    <div className="mt-12">
+    <div className="max-w-5xl mx-auto space-y-8">
 
-      <EstateSelector
-        formData={formData}
-        setFormData={setFormData}
-      />
+      <div className="text-center mb-8">
 
-      <PlotTypeSelector
-        formData={formData}
-        setFormData={setFormData}
-      />
+        <span className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-bold tracking-wider uppercase">
+          Step 1 of 6
+        </span>
 
-      <PlotSizeSelector
-        formData={formData}
-        setFormData={setFormData}
-      />
+        <h2 className="text-4xl font-extrabold text-[#0A472D] mt-5">
+          Property Information
+        </h2>
 
-      <PlotCounter
-        formData={formData}
-        setFormData={setFormData}
-      />
+        <p className="text-gray-500 mt-3 max-w-xl mx-auto">
+          Select your preferred estate, plot type, plot size
+          and payment option before proceeding.
+        </p>
 
-      <PaymentSelector
-        formData={formData}
-        setFormData={setFormData}
-      />
+      </div>
 
-      <InstallmentSelector
-        formData={formData}
-        setFormData={setFormData}
-      />
+      <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-6 md:p-10 space-y-8">
 
-      <SubscriptionSummary
-        formData={formData}
-      />
+        <EstateSelector
+          formData={formData}
+          setFormData={setFormData}
+        />
 
-      <Button onClick={nextStep}>
-        Continue
-      </Button>
+        <PlotTypeSelector
+          formData={formData}
+          setFormData={setFormData}
+        />
+
+        <PlotSizeSelector
+          formData={formData}
+          setFormData={setFormData}
+        />
+
+        <PlotCounter
+          formData={formData}
+          setFormData={setFormData}
+        />
+
+        <PaymentSelector
+          formData={formData}
+          setFormData={setFormData}
+        />
+
+        <InstallmentSelector
+          formData={formData}
+          setFormData={setFormData}
+        />
+
+        <SubscriptionSummary
+          formData={formData}
+        />
+
+        <div className="pt-6">
+          <Button onClick={nextStep}>
+            Continue →
+          </Button>
+        </div>
+
+      </div>
 
     </div>
   );

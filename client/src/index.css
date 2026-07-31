@@ -1,84 +1,465 @@
 @import "tailwindcss";
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+
+*,
+*::before,
+*::after{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html{
-scroll-behavior:smooth;
+
+:root{
+
+  --primary:#0F5B3A;
+  --primary-dark:#073B25;
+  --primary-light:#EAF6EF;
+
+  --gold:#C8A64A;
+  --gold-light:#F6EED8;
+
+  --text:#172B24;
+  --text-light:#667085;
+
+  --border:#E5E7EB;
+
+  --bg:#F8FAF8;
+
+  --white:#FFFFFF;
+
+
+  --shadow-sm:
+  0 4px 20px rgba(15,91,58,.06);
+
+
+  --shadow-md:
+  0 12px 35px rgba(15,91,58,.10);
+
+
+  --shadow-lg:
+  0 25px 60px rgba(15,91,58,.15);
+
+
+  --radius-sm:12px;
+  --radius-md:18px;
+  --radius-lg:26px;
+  --radius-xl:36px;
+
 }
+
+
+
+html{
+  scroll-behavior:smooth;
+}
+
+
 
 body{
 
-font-family:"Poppins",sans-serif;
+  font-family:"Manrope",sans-serif;
 
-background:#ffffff;
+  background:var(--bg);
 
-overflow-x:hidden;
+  color:var(--text);
 
-color:#222;
+  line-height:1.7;
+
+  font-size:16px;
+
+  -webkit-font-smoothing:antialiased;
+
+}
+
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+  font-family:"Manrope",sans-serif;
+
+  font-weight:800;
+
+  color:var(--primary-dark);
+
+  letter-spacing:-0.04em;
+
+  line-height:1.15;
 
 }
 
-h1,h2,h3,h4,h5,h6{
 
-font-family:"Playfair Display",serif;
+
+h1{
+ font-size:clamp(2.5rem,5vw,4rem);
+}
+
+
+h2{
+ font-size:clamp(2rem,4vw,3rem);
+}
+
+
+h3{
+ font-size:1.5rem;
+}
+
+
+
+p{
+
+ color:var(--text-light);
 
 }
+
+
 
 img{
 
-max-width:100%;
+ display:block;
 
-display:block;
+ max-width:100%;
 
 }
+
+
 
 a{
 
-text-decoration:none;
+ color:inherit;
 
-color:inherit;
+ text-decoration:none;
 
 }
+
+
 
 button{
 
-cursor:pointer;
+ font-family:inherit;
 
-font-family:inherit;
+ cursor:pointer;
+
+ border:none;
 
 }
+
+
+
+input,
+select,
+textarea{
+
+ font-family:inherit;
+
+ outline:none;
+
+}
+
+
+
+input:focus,
+select:focus,
+textarea:focus{
+
+
+ border-color:var(--primary);
+
+
+ box-shadow:
+ 0 0 0 4px rgba(15,91,58,.12);
+
+
+}
+
+
+
+/* Selection */
+
+::selection{
+
+ background:var(--primary);
+
+ color:white;
+
+}
+
+
+
+/* Luxury Card */
+
+.card{
+
+ background:white;
+
+ border:1px solid var(--border);
+
+ border-radius:var(--radius-lg);
+
+ box-shadow:var(--shadow-sm);
+
+}
+
+
+
+.card:hover{
+
+ box-shadow:var(--shadow-md);
+
+}
+
+
+
+/* Section label */
+
+.section-title{
+
+ font-size:13px;
+
+ text-transform:uppercase;
+
+ letter-spacing:.22em;
+
+ font-weight:800;
+
+ color:var(--primary);
+
+}
+
+
+
+/* Buttons */
+
+
+.primary-btn{
+
+ background:var(--primary);
+
+ color:white;
+
+ padding:16px 34px;
+
+ border-radius:999px;
+
+ font-weight:700;
+
+ box-shadow:var(--shadow-md);
+
+ transition:.3s ease;
+
+}
+
+
+
+.primary-btn:hover{
+
+ background:var(--primary-dark);
+
+ transform:translateY(-3px);
+
+}
+
+
+
+.secondary-btn{
+
+ background:white;
+
+ border:1px solid var(--border);
+
+ color:var(--primary-dark);
+
+ padding:16px 34px;
+
+ border-radius:999px;
+
+ font-weight:700;
+
+}
+
+
+
+.secondary-btn:hover{
+
+ background:var(--primary-light);
+
+}
+
+
+
+/* Inputs */
+
+
+.form-control{
+
+ width:100%;
+
+ padding:17px 20px;
+
+ border:1px solid var(--border);
+
+ border-radius:18px;
+
+ background:white;
+
+ font-size:15px;
+
+ transition:.3s ease;
+
+}
+
+
+
+.form-control::placeholder{
+
+ color:#98A2B3;
+
+}
+
+
+
+/* Badge */
+
+.badge{
+
+ display:inline-flex;
+
+ align-items:center;
+
+ gap:6px;
+
+ padding:7px 15px;
+
+ border-radius:999px;
+
+ background:var(--primary-light);
+
+ color:var(--primary);
+
+ font-size:13px;
+
+ font-weight:800;
+
+}
+
+
+
+/* Hover effect */
+
+.shadow-hover{
+
+ transition:.35s ease;
+
+}
+
+
+.shadow-hover:hover{
+
+ transform:translateY(-6px);
+
+ box-shadow:var(--shadow-lg);
+
+}
+
+
+
+/* Scrollbar */
+
 
 ::-webkit-scrollbar{
 
-width:10px;
+ width:10px;
 
 }
 
-::-webkit-scrollbar-thumb{
 
-background:#0c6b39;
-
-border-radius:20px;
-
-}
 
 ::-webkit-scrollbar-track{
 
-background:#f2f2f2;
+ background:#EEF2EF;
 
 }
-@keyframes zoom {
 
-  0% {
-    transform: scale(1);
-  }
 
-  100% {
-    transform: scale(1.08);
-  }
+
+::-webkit-scrollbar-thumb{
+
+ background:var(--primary);
+
+ border-radius:999px;
+
+}
+
+
+
+::-webkit-scrollbar-thumb:hover{
+
+ background:var(--primary-dark);
+
+}
+
+
+
+/* Animations */
+
+
+@keyframes fadeUp{
+
+ from{
+
+ opacity:0;
+
+ transform:translateY(30px);
+
+ }
+
+
+ to{
+
+ opacity:1;
+
+ transform:translateY(0);
+
+ }
+
+}
+
+
+
+@keyframes zoom{
+
+ from{
+
+ transform:scale(1);
+
+ }
+
+
+ to{
+
+ transform:scale(1.08);
+
+ }
+
+}
+
+
+
+.fade-up{
+
+ animation:fadeUp .7s ease both;
+
+}
+
+
+
+.zoom-animation{
+
+ animation:zoom 12s ease infinite alternate;
 
 }

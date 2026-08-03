@@ -1,10 +1,6 @@
 import {
   HeartHandshake,
-  User,
-  Users,
-  HeartCrack,
-  Flower2,
-  CheckCircle2,
+  ChevronDown,
 } from "lucide-react";
 
 function MaritalStatus({
@@ -12,183 +8,93 @@ function MaritalStatus({
   setFormData,
 }) {
   const options = [
-    {
-      name: "Single",
-      icon: User,
-      description:
-        "Not legally married.",
-    },
-    {
-      name: "Married",
-      icon: Users,
-      description:
-        "Legally married.",
-    },
-    {
-      name: "Divorced",
-      icon: HeartCrack,
-      description:
-        "Marriage legally dissolved.",
-    },
-    {
-      name: "Widowed",
-      icon: Flower2,
-      description:
-        "Spouse is deceased.",
-    },
+    "Single",
+    "Married",
+    "Divorced",
+    "Widowed",
   ];
 
-  const handleSelect = (status) => {
-    setFormData((prev) => ({
-      ...prev,
-      personal: {
-        ...prev.personal,
-        maritalStatus: status,
-      },
-    }));
-  };
-
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Marital Status
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-3xl leading-7">
-          Select your current marital status exactly as it appears
-          on your official records.
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A472D]">
+          Marital Status
         </p>
 
       </div>
 
       {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-3">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-8">
+        <div className="relative">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
             <HeartHandshake
-              size={22}
+              size={14}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Select Marital Status
+          <select
+            value={formData.personal.maritalStatus}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                personal: {
+                  ...prev.personal,
+                  maritalStatus: e.target.value,
+                },
+              }))
+            }
+            className="w-full appearance-none rounded-xl border border-gray-200 bg-white pl-12 pr-10 py-2.5 text-[12px] font-medium text-[#0A472D] focus:border-[#0F5B3A] focus:ring-2 focus:ring-green-100 outline-none"
+          >
 
-        </label>
+            <option value="">
+              Select Marital Status
+            </option>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+            {options.map((option) => (
 
-          {options.map((item) => {
-
-            const Icon = item.icon;
-
-            const selected =
-              formData.personal.maritalStatus ===
-              item.name;
-
-            return (
-
-              <div
-                key={item.name}
-                onClick={() =>
-                  handleSelect(item.name)
-                }
-                className={`cursor-pointer rounded-[28px] border transition-all duration-300 overflow-hidden
-                ${
-                  selected
-                    ? "bg-gradient-to-br from-[#0F5B3A] to-[#0A472D] border-[#0F5B3A] text-white shadow-2xl scale-[1.03]"
-                    : "bg-white border-gray-200 hover:border-[#0F5B3A] hover:-translate-y-1 hover:shadow-xl"
-                }`}
+              <option
+                key={option}
+                value={option}
               >
+                {option}
+              </option>
 
-                <div className="p-7">
+            ))}
 
-                  <div className="flex justify-between">
+          </select>
 
-                    <div
-                      className={`w-16 h-16 rounded-2xl flex items-center justify-center
-                      ${
-                        selected
-                          ? "bg-white"
-                          : "bg-[#ECF8F2]"
-                      }`}
-                    >
-
-                      <Icon
-                        size={30}
-                        className="text-[#0F5B3A]"
-                      />
-
-                    </div>
-
-                    {selected && (
-
-                      <CheckCircle2
-                        size={26}
-                        className="text-white"
-                      />
-
-                    )}
-
-                  </div>
-
-                  <h3 className="text-2xl font-bold mt-8">
-                    {item.name}
-                  </h3>
-
-                  <p
-                    className={`mt-3 leading-7 ${
-                      selected
-                        ? "text-green-100"
-                        : "text-gray-600"
-                    }`}
-                  >
-                    {item.description}
-                  </p>
-
-                  <div
-                    className={`inline-flex mt-8 rounded-full px-4 py-2 text-sm font-bold
-                    ${
-                      selected
-                        ? "bg-white/15 text-white"
-                        : "bg-[#ECF8F2] text-[#0F5B3A]"
-                    }`}
-                  >
-                    {selected
-                      ? "Selected"
-                      : "Click to Select"}
-                  </div>
-
-                </div>
-
-              </div>
-
-            );
-
-          })}
+          <ChevronDown
+            size={16}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0F5B3A] pointer-events-none"
+          />
 
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
+        {/* Footer */}
 
-          <p className="text-sm text-gray-500">
-            Please select the option that best describes your current marital status.
-          </p>
+        <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-100">
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+          <span className="text-[8px] text-gray-500">
+            Must match your official records.
+          </span>
+
+          <span className="text-[8px] font-semibold text-[#0F5B3A]">
             Required
           </span>
 

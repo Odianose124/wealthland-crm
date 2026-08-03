@@ -6,6 +6,7 @@ function DateOfBirth({
   formData,
   setFormData,
 }) {
+
   const handleChange = (value) => {
     setFormData((prev) => ({
       ...prev,
@@ -17,43 +18,42 @@ function DateOfBirth({
   };
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Date of Birth
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Select your official date of birth exactly as it appears
-          on your government-issued identification or international passport.
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A472D]">
+          Date of Birth
         </p>
 
       </div>
 
       {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-3">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-5">
+        <label className="flex items-center gap-2 mb-2">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
             <CalendarDays
-              size={22}
+              size={14}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Date of Birth
+          <span className="text-[10px] font-bold text-[#0A472D]">
+            Date of Birth
+          </span>
 
         </label>
 
@@ -63,16 +63,34 @@ function DateOfBirth({
           onChange={(e) =>
             handleChange(e.target.value)
           }
-          className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
+          className="
+            w-full
+            rounded-lg
+            border
+            border-gray-200
+            bg-[#FAFBFA]
+            px-3
+            py-2
+            text-[11px]
+            outline-none
+            transition
+            duration-300
+            focus:border-[#0F5B3A]
+            focus:bg-white
+            focus:ring-2
+            focus:ring-green-100
+          "
         />
 
-        <div className="mt-4 flex justify-between items-center">
+        {/* Footer */}
 
-          <p className="text-sm text-gray-500">
-            Ensure this matches your official records.
-          </p>
+        <div className="flex justify-between items-center mt-2 pt-2 border-t border-gray-100">
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+          <span className="text-[9px] text-gray-500">
+            Must match your official records.
+          </span>
+
+          <span className="text-[9px] font-semibold text-[#0F5B3A]">
             Required
           </span>
 

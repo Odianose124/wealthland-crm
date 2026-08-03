@@ -39,6 +39,7 @@ function EstateSelector({ formData, setFormData }) {
           <EstateCard
             key={estate.id}
             estate={estate}
+            formData={formData}
             selected={formData.property.estate === estate.name}
             onClick={() => handleSelect(estate.name)}
           />

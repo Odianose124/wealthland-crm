@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 
 function PlotCounter({ formData, setFormData }) {
+
   const decrease = () => {
     setFormData((prev) => ({
       ...prev,
@@ -32,148 +33,133 @@ function PlotCounter({ formData, setFormData }) {
     plotSize * formData.property.plots;
 
   return (
-    <section className="space-y-6">
 
-      <div>
+    <section className="space-y-2">
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Plot Quantity
+      {/* Heading */}
+
+      <div className="mb-6">
+
+        <p className="uppercase tracking-[0.2em] text-[9px] font-semibold text-[#0F5B3A]">
+          PLOT QUANTITY
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Number of Plots
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Select how many plots you would like to
-          purchase. Your total land size updates
-          automatically.
+        <p className="text-[10px] md:text-[11px] font-bold tracking-[0.12em] uppercase text-[#0A472D]">
+          Number of Plots
         </p>
 
       </div>
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      {/* Counter */}
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+      <div className="rounded-xl border border-gray-200 bg-white p-4">
 
-          {/* Left */}
+        <div className="flex items-center justify-between">
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3">
 
-            <div className="w-18 h-18 rounded-3xl bg-[#ECF8F2] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
               <SquareStack
-                size={36}
+                size={15}
                 className="text-[#0F5B3A]"
-                strokeWidth={2.2}
               />
 
             </div>
 
             <div>
 
-              <h3 className="text-2xl font-extrabold text-[#0A472D]">
-                {formData.property.plots} Plot
-                {formData.property.plots > 1
-                  ? "s"
-                  : ""}
-              </h3>
-
-              <p className="text-gray-500 mt-1">
-                Selected for Purchase
+              <p className="text-[9px] uppercase tracking-wide text-gray-500">
+                Plots
               </p>
+
+              <h3 className="text-sm font-bold text-[#0A472D]">
+                {formData.property.plots}
+              </h3>
 
             </div>
 
           </div>
 
-          {/* Counter */}
-
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2">
 
             <button
               type="button"
               onClick={decrease}
-              className="w-16 h-16 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center hover:border-[#0F5B3A] hover:bg-[#ECF8F2] transition"
+              className="w-8 h-8 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-[#ECF8F2]"
             >
+
               <Minus
-                size={24}
+                size={14}
                 className="text-[#0F5B3A]"
               />
+
             </button>
 
-            <div className="min-w-[120px] rounded-3xl bg-gradient-to-br from-[#0F5B3A] to-[#0A472D] text-white text-center py-6 px-8 shadow-xl">
+            <div className="w-12 h-8 rounded-lg bg-[#0F5B3A] text-white flex items-center justify-center font-bold text-sm">
 
-              <h2 className="text-4xl font-extrabold">
-                {formData.property.plots}
-              </h2>
-
-              <p className="text-green-100 text-sm mt-2">
-                Plot
-                {formData.property.plots > 1
-                  ? "s"
-                  : ""}
-              </p>
+              {formData.property.plots}
 
             </div>
 
             <button
               type="button"
               onClick={increase}
-              className="w-16 h-16 rounded-full bg-[#0F5B3A] flex items-center justify-center hover:bg-[#0A472D] transition shadow-lg"
+              className="w-8 h-8 rounded-lg bg-[#0F5B3A] flex items-center justify-center hover:bg-[#0A472D]"
             >
+
               <Plus
-                size={24}
+                size={14}
                 className="text-white"
               />
+
             </button>
 
           </div>
 
         </div>
 
-        {/* Summary */}
+      </div>
 
-        {plotSize > 0 && (
+      {/* Total */}
 
-          <div className="mt-10 bg-[#F8FBF9] border border-[#E4F2EA] rounded-3xl p-6">
+      {plotSize > 0 && (
 
-            <div className="flex flex-col md:flex-row justify-between gap-6">
+        <div className="rounded-xl border border-[#E4F2EA] bg-[#F8FBF9] p-4">
 
-              <div>
+          <div className="flex items-center justify-between">
 
-                <p className="text-gray-500">
-                  Plot Size
-                </p>
+            <div>
 
-                <h3 className="text-2xl font-bold text-[#0A472D] mt-2">
-                  {plotSize} SQM
-                </h3>
+              <p className="text-[9px] uppercase tracking-wide text-gray-500">
+                Total Land Size
+              </p>
 
-              </div>
+              <h3 className="text-base font-bold text-[#0F5B3A] mt-1">
 
-              <div>
+                {totalLand} SQM
 
-                <p className="text-gray-500">
-                  Total Land Size
-                </p>
-
-                <h2 className="text-3xl font-extrabold text-[#0F5B3A] mt-2">
-                  {totalLand} SQM
-                </h2>
-
-              </div>
+              </h3>
 
             </div>
 
+            <SquareStack
+              size={20}
+              className="text-[#0F5B3A]"
+            />
+
           </div>
 
-        )}
+        </div>
 
-      </div>
+      )}
 
     </section>
+
   );
+
 }
 
 export default PlotCounter;

@@ -1,76 +1,214 @@
-import { PhoneCall } from "lucide-react";
+import {
+  PhoneCall,
+} from "lucide-react";
 
-function PhoneField({ formData, setFormData }) {
+
+function PhoneField({
+  formData,
+  setFormData,
+}) {
+
+
   return (
-    <section className="space-y-6">
+
+    <section className="space-y-3">
+
+
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Next of Kin
+        <p className="
+          uppercase
+          tracking-[0.15em]
+          text-[9px]
+          font-semibold
+          text-[#0F5B3A]
+        ">
+          NEXT OF KIN
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
+
+        <div className="h-5"></div>
+
+
+        <p className="
+          text-[11px]
+          font-bold
+          uppercase
+          tracking-[0.12em]
+          text-[#0A472D]
+        ">
           Phone Number
-        </h2>
-
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Provide an active phone number for your next of kin. This
-          number may be used for emergency contact or important
-          communication regarding this property subscription.
         </p>
+
 
       </div>
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-5">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+
+
+
+
+
+      {/* Card */}
+
+      <div className="
+        bg-white
+        rounded-xl
+        border
+        border-gray-200
+        p-3
+      ">
+
+
+
+        {/* Header */}
+
+        <div className="
+          flex
+          items-center
+          gap-2
+          mb-3
+        ">
+
+
+          <div className="
+            w-8
+            h-8
+            rounded-lg
+            bg-[#ECF8F2]
+            flex
+            items-center
+            justify-center
+          ">
+
 
             <PhoneCall
-              size={22}
+              size={16}
               className="text-[#0F5B3A]"
             />
 
+
           </div>
 
-          Phone Number
 
-        </label>
 
-        <input
-          type="tel"
-          value={formData.nextOfKin.phone}
-          onChange={(e) =>
-            setFormData((prev) => ({
-              ...prev,
-              nextOfKin: {
-                ...prev.nextOfKin,
-                phone: e.target.value,
-              },
-            }))
-          }
-          placeholder="0801 234 5678"
-          className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] tracking-wide transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
-        />
-
-        <div className="mt-4 flex justify-between items-center">
-
-          <p className="text-sm text-gray-500">
-            Include a valid mobile number that can be reached easily.
-          </p>
-
-          <span className="text-sm font-semibold text-[#0F5B3A]">
-            Required
+          <span className="
+            text-[11px]
+            font-bold
+            text-[#0A472D]
+          ">
+            Mobile Number
           </span>
+
 
         </div>
 
+
+
+
+
+
+
+
+        {/* Input */}
+
+        <input
+
+          type="tel"
+
+          value={
+            formData.nextOfKin.phone || ""
+          }
+
+
+          onChange={(e)=>
+            setFormData((prev)=>({
+
+              ...prev,
+
+              nextOfKin:{
+                ...prev.nextOfKin,
+                phone:e.target.value,
+              },
+
+            }))
+          }
+
+
+          placeholder="0801 234 5678"
+
+
+          className="
+            w-full
+            rounded-xl
+            border
+            border-gray-200
+            bg-[#FAFBFA]
+            px-3
+            py-3
+            text-[11px]
+            tracking-wide
+            outline-none
+            transition
+            focus:border-[#0F5B3A]
+            focus:ring-2
+            focus:ring-green-100
+          "
+
+        />
+
+
+
+
+
+
+
+        {/* Footer */}
+
+        <div className="
+          flex
+          justify-between
+          items-center
+          mt-3
+          pt-2
+          border-t
+          border-gray-100
+        ">
+
+
+          <span className="
+            text-[9px]
+            text-gray-500
+          ">
+            Active contact number required
+          </span>
+
+
+
+          <span className="
+            text-[9px]
+            font-semibold
+            text-[#0F5B3A]
+          ">
+            Required
+          </span>
+
+
+        </div>
+
+
+
       </div>
 
+
     </section>
+
   );
+
 }
+
 
 export default PhoneField;

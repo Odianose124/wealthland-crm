@@ -1,7 +1,6 @@
 import {
-  PenLine,
-  ShieldCheck,
   FileSignature,
+  ShieldCheck,
   ArrowLeft,
   ArrowRight,
 } from "lucide-react";
@@ -25,46 +24,34 @@ function SignatureStep({
 
   return (
 
-    <section className="mt-12 space-y-8">
-
-
+    <section className="mt-8 space-y-6">
 
 
 
       {/* Header */}
 
 
-      <div
-        className="
-          rounded-[35px]
-          bg-gradient-to-br
-          from-[#0F5B3A]
-          to-[#0A472D]
-          p-8
-          md:p-10
-          text-white
-          shadow-xl
-        "
-      >
-
+      <div>
 
 
         <div
           className="
             flex
             items-center
-            gap-4
-            mb-5
+            gap-3
           "
         >
 
 
+
           <div
             className="
-              w-14
-              h-14
-              rounded-2xl
-              bg-white/20
+              w-9
+              h-9
+              md:w-11
+              md:h-11
+              rounded-xl
+              bg-[#ECF8F2]
               flex
               items-center
               justify-center
@@ -72,7 +59,8 @@ function SignatureStep({
           >
 
             <FileSignature
-              size={30}
+              size={20}
+              className="text-[#0F5B3A]"
             />
 
           </div>
@@ -85,9 +73,10 @@ function SignatureStep({
 
             <h1
               className="
-                text-3xl
-                md:text-4xl
+                text-xl
+                md:text-2xl
                 font-extrabold
+                text-[#0A472D]
               "
             >
 
@@ -99,7 +88,9 @@ function SignatureStep({
 
             <p
               className="
-                text-green-100
+                text-xs
+                md:text-sm
+                text-gray-500
                 mt-1
               "
             >
@@ -112,7 +103,9 @@ function SignatureStep({
           </div>
 
 
+
         </div>
+
 
 
 
@@ -120,15 +113,17 @@ function SignatureStep({
 
         <p
           className="
-            text-green-100
-            leading-8
-            max-w-3xl
+            text-gray-500
+            text-xs
+            md:text-sm
+            mt-3
+            leading-5
           "
         >
 
           Add your signature below to confirm that the information
-          provided in this application is accurate and that you agree
-          to proceed with the estate subscription process.
+          provided is accurate and you agree to proceed with the
+          estate subscription process.
 
         </p>
 
@@ -151,12 +146,12 @@ function SignatureStep({
       <div
         className="
           bg-white
-          rounded-[35px]
+          rounded-[25px]
           border
           border-gray-200
           shadow-lg
-          p-6
-          md:p-10
+          p-3
+          md:p-8
         "
       >
 
@@ -169,6 +164,7 @@ function SignatureStep({
           setFormData={setFormData}
 
         />
+
 
 
 
@@ -189,19 +185,20 @@ function SignatureStep({
 
 
 
+
       {/* Legal Notice */}
 
 
 
       <div
         className="
-          rounded-3xl
+          rounded-2xl
           bg-[#ECF8F2]
           border
           border-green-100
-          p-6
+          p-4
           flex
-          gap-4
+          gap-3
         "
       >
 
@@ -209,11 +206,11 @@ function SignatureStep({
 
         <ShieldCheck
 
-          size={28}
+          size={20}
 
           className="
             text-[#0F5B3A]
-            mt-1
+            flex-shrink-0
           "
 
         />
@@ -228,6 +225,7 @@ function SignatureStep({
             className="
               font-bold
               text-[#0A472D]
+              text-sm
             "
           >
 
@@ -238,17 +236,19 @@ function SignatureStep({
 
 
 
+
           <p
             className="
+              text-xs
+              md:text-sm
               text-gray-600
-              mt-2
-              leading-7
+              mt-1
+              leading-5
             "
           >
 
-            Your digital signature will be attached to your
-            subscription record and used as confirmation of
-            your application details.
+            Your signature will be attached to your subscription
+            record and used as confirmation of your application details.
 
           </p>
 
@@ -276,7 +276,7 @@ function SignatureStep({
         className="
           flex
           justify-between
-          gap-5
+          gap-3
         "
       >
 
@@ -293,13 +293,11 @@ function SignatureStep({
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
-            <ArrowLeft
-              size={18}
-            />
+            <ArrowLeft size={16}/>
 
             Back
 
@@ -320,20 +318,18 @@ function SignatureStep({
 
         >
 
+
           <span
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
             Continue
 
-
-            <ArrowRight
-              size={18}
-            />
+            <ArrowRight size={16}/>
 
           </span>
 
@@ -343,8 +339,9 @@ function SignatureStep({
 
 
 
-
       </div>
+
+
 
 
 

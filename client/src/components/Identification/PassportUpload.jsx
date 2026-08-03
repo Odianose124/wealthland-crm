@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import {
-  Camera,
   UploadCloud,
   CheckCircle2,
   ShieldCheck,
@@ -34,79 +33,156 @@ function PassportUpload({
 
 
   return (
-    <section className="space-y-6">
+
+    <section className="space-y-3">
 
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Identification
+        <p className="
+          uppercase
+          tracking-[0.15em]
+          text-[9px]
+          font-semibold
+          text-[#0F5B3A]
+        ">
+          IDENTIFICATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
+
+        <div className="h-5"></div>
+
+
+        <p className="
+          text-[11px]
+          font-bold
+          uppercase
+          tracking-[0.12em]
+          text-[#0A472D]
+        ">
           Passport Photograph
-        </h2>
-
-        <p className="text-gray-500 mt-3 max-w-3xl leading-7">
-          Upload a clear passport photograph. Ensure your face is
-          visible and the image quality is suitable for official
-          customer documentation.
         </p>
+
 
       </div>
 
 
 
-      {/* Main Card */}
-
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
 
 
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+      {/* Card */}
+
+      <div className="
+        bg-white
+        rounded-xl
+        border
+        border-gray-200
+        p-3
+      ">
 
 
-          {/* Upload Area */}
+        <div className="
+          flex
+          flex-col
+          md:flex-row
+          gap-4
+          items-center
+        ">
 
-          <div>
+
+
+          {/* Upload Box */}
+
+
+          <div className="w-full">
 
 
             <div
+
               onClick={() => fileInput.current.click()}
-              className="cursor-pointer rounded-[30px] border-2 border-dashed border-[#0F5B3A] bg-[#F7FCF8] p-10 transition hover:bg-[#ECF8F2]"
+
+              className="
+                cursor-pointer
+                rounded-xl
+                border-2
+                border-dashed
+                border-[#0F5B3A]
+                bg-[#F7FCF8]
+                py-5
+                px-3
+                hover:bg-[#ECF8F2]
+                transition
+              "
+
             >
 
-              <div className="flex flex-col items-center text-center">
+
+              <div className="
+                flex
+                flex-col
+                items-center
+                text-center
+              ">
 
 
-                <div className="w-20 h-20 rounded-full bg-[#ECF8F2] flex items-center justify-center">
+                <div className="
+                  w-12
+                  h-12
+                  rounded-full
+                  bg-[#ECF8F2]
+                  flex
+                  items-center
+                  justify-center
+                ">
+
 
                   <UploadCloud
-                    size={38}
+                    size={22}
                     className="text-[#0F5B3A]"
                   />
+
 
                 </div>
 
 
-                <h3 className="mt-6 text-2xl font-bold text-[#0A472D]">
-                  Upload Passport
+
+
+                <h3 className="
+                  mt-3
+                  text-[11px]
+                  font-bold
+                  text-[#0A472D]
+                ">
+                  Upload Photograph
                 </h3>
 
 
-                <p className="mt-3 text-gray-500 leading-7">
-                  Click here to select your passport photograph.
-                  JPG and PNG formats are accepted.
+
+                <p className="
+                  mt-1
+                  text-[9px]
+                  text-gray-500
+                ">
+                  JPG or PNG only
                 </p>
 
 
-                <button
-                  type="button"
-                  className="mt-6 bg-[#0F5B3A] text-white px-7 py-3 rounded-full font-semibold"
-                >
+
+                <div className="
+                  mt-3
+                  rounded-lg
+                  bg-[#0F5B3A]
+                  px-3
+                  py-2
+                  text-[10px]
+                  text-white
+                  font-semibold
+                ">
                   Choose Image
-                </button>
+                </div>
+
 
 
               </div>
@@ -115,12 +191,20 @@ function PassportUpload({
             </div>
 
 
+
+
             <input
+
               ref={fileInput}
+
               type="file"
+
               accept="image/*"
+
               onChange={handleFileChange}
+
               className="hidden"
+
             />
 
 
@@ -129,12 +213,17 @@ function PassportUpload({
 
 
 
+
+
+
           {/* Preview */}
 
-          <div className="flex justify-center">
+
+          <div className="flex justify-center w-full">
 
 
             {formData.identification.passport ? (
+
 
               <div className="text-center">
 
@@ -143,20 +232,43 @@ function PassportUpload({
 
 
                   <img
+
                     src={URL.createObjectURL(
                       formData.identification.passport
                     )}
+
                     alt="Passport Preview"
-                    className="w-56 h-56 rounded-[30px] object-cover border-4 border-[#0F5B3A] shadow-xl"
+
+                    className="
+                      w-28
+                      h-28
+                      rounded-xl
+                      object-cover
+                      border-2
+                      border-[#0F5B3A]
+                    "
+
                   />
 
 
-                  <div className="absolute -bottom-3 -right-3 bg-white rounded-full p-1">
+
+                  <div className="
+                    absolute
+                    -bottom-2
+                    -right-2
+                    bg-white
+                    rounded-full
+                  ">
+
 
                     <CheckCircle2
-                      size={38}
+
+                      size={18}
+
                       className="text-green-600"
+
                     />
+
 
                   </div>
 
@@ -164,14 +276,17 @@ function PassportUpload({
                 </div>
 
 
-                <p className="mt-6 font-bold text-[#0A472D]">
-                  Passport Uploaded Successfully
-                </p>
 
 
-                <p className="text-sm text-gray-500 mt-2">
-                  {formData.identification.passport.name}
+                <p className="
+                  mt-2
+                  text-[10px]
+                  font-bold
+                  text-[#0A472D]
+                ">
+                  Uploaded
                 </p>
+
 
 
               </div>
@@ -183,18 +298,36 @@ function PassportUpload({
               <div className="text-center">
 
 
-                <div className="w-56 h-56 rounded-[30px] bg-[#ECF8F2] flex items-center justify-center">
+                <div className="
+                  w-28
+                  h-28
+                  rounded-xl
+                  bg-[#ECF8F2]
+                  flex
+                  items-center
+                  justify-center
+                ">
+
 
                   <UserCircle2
-                    size={100}
+
+                    size={55}
+
                     className="text-[#0F5B3A]"
+
                   />
+
 
                 </div>
 
 
-                <p className="mt-5 text-gray-500">
-                  Passport preview will appear here
+
+                <p className="
+                  mt-2
+                  text-[9px]
+                  text-gray-500
+                ">
+                  Preview
                 </p>
 
 
@@ -212,52 +345,80 @@ function PassportUpload({
 
 
 
-        {/* Security Notice */}
 
 
-        <div className="mt-10 rounded-2xl bg-[#ECF8F2] border border-green-100 p-5 flex gap-4">
+
+        {/* Security */}
+
+
+        <div className="
+          mt-3
+          rounded-xl
+          bg-[#ECF8F2]
+          border
+          border-green-100
+          p-3
+          flex
+          gap-2
+        ">
 
 
           <ShieldCheck
-            size={24}
-            className="text-[#0F5B3A] mt-1"
+
+            size={14}
+
+            className="
+              text-[#0F5B3A]
+              mt-1
+            "
+
           />
 
 
-          <div>
 
-
-            <h4 className="font-bold text-[#0A472D]">
-              Photo Requirement
-            </h4>
-
-
-            <p className="text-gray-600 leading-7 mt-2">
-              Use a recent passport photograph with a clear face,
-              good lighting and no obstruction. This will appear
-              on your official subscriber profile.
-            </p>
-
-
-          </div>
+          <p className="
+            text-[9px]
+            text-gray-600
+            leading-4
+          ">
+            Use a clear recent passport photograph.
+          </p>
 
 
         </div>
 
 
 
+
+
         {/* Footer */}
 
 
-        <div className="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
+        <div className="
+          mt-3
+          pt-2
+          border-t
+          border-gray-100
+          flex
+          justify-between
+          items-center
+        ">
 
 
-          <p className="text-sm text-gray-500">
-            Clear passport image required.
-          </p>
+          <span className="
+            text-[9px]
+            text-gray-500
+          ">
+            Clear image required
+          </span>
 
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+
+          <span className="
+            text-[9px]
+            font-semibold
+            text-[#0F5B3A]
+          ">
             Required
           </span>
 
@@ -265,11 +426,14 @@ function PassportUpload({
         </div>
 
 
+
       </div>
 
 
     </section>
+
   );
+
 }
 
 

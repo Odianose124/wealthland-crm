@@ -19,35 +19,35 @@ function PaymentSelector({ formData, setFormData }) {
   const selected = formData.property.payment;
 
   const cardClass = (type) =>
-    `group cursor-pointer rounded-[28px] border overflow-hidden transition-all duration-300
+    `cursor-pointer rounded-lg border transition-all duration-300
     ${
       selected === type
-        ? "bg-gradient-to-br from-[#0F5B3A] to-[#0A472D] border-[#0F5B3A] text-white shadow-2xl scale-[1.02]"
-        : "bg-white border-gray-200 hover:border-[#0F5B3A] hover:-translate-y-2 hover:shadow-xl"
+        ? "border-[#0F5B3A] bg-[#0F5B3A] text-white shadow-md"
+        : "border-gray-200 bg-white hover:border-[#0F5B3A]"
     }`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-2">
 
-      <div>
+      {/* Heading */}
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Payment Details
+      <div className="mb-6">
+
+        <p className="uppercase tracking-[0.2em] text-[9px] font-semibold text-[#0F5B3A]">
+          PAYMENT DETAILS
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Choose Payment Method
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Select how you would like to pay for your property.
-          Choose outright payment or spread your payment across an
-          approved installment plan.
+        <p className="text-[10px] md:text-[11px] font-bold tracking-[0.12em] uppercase text-[#0A472D]">
+          Payment Method
         </p>
 
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8">
+      {/* Cards */}
+
+      <div className="grid grid-cols-2 gap-2">
 
         {/* Outright */}
 
@@ -56,61 +56,41 @@ function PaymentSelector({ formData, setFormData }) {
           className={cardClass("Outright")}
         >
 
-          <div className="p-8">
+          <div className="relative flex flex-col items-center justify-center py-2 px-1.5">
 
-            <div className="flex justify-between items-start">
+            {selected === "Outright" && (
+              <CheckCircle2
+                size={9}
+                className="absolute top-1.5 right-1.5"
+              />
+            )}
 
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center
-                ${
-                  selected === "Outright"
-                    ? "bg-white"
-                    : "bg-[#ECF8F2]"
-                }`}
-              >
-
-                <Wallet
-                  size={34}
-                  strokeWidth={2.3}
-                  className="text-[#0F5B3A]"
-                />
-
-              </div>
-
-              {selected === "Outright" && (
-                <CheckCircle2
-                  size={28}
-                  className="text-white"
-                />
-              )}
-
+            <div
+              className={`w-6 h-6 rounded-md flex items-center justify-center mb-1 ${
+                selected === "Outright"
+                  ? "bg-white"
+                  : "bg-[#ECF8F2]"
+              }`}
+            >
+              <Wallet
+                size={12}
+                className="text-[#0F5B3A]"
+              />
             </div>
 
-            <h3 className="text-2xl font-extrabold mt-8">
-              Outright Payment
+            <h3 className="text-[8px] font-bold uppercase tracking-wide leading-none">
+              Outright
             </h3>
 
             <p
-              className={`mt-4 leading-7 ${
+              className={`text-[7px] mt-1 ${
                 selected === "Outright"
                   ? "text-green-100"
-                  : "text-gray-600"
+                  : "text-gray-500"
               }`}
             >
-              Make a one-time payment and secure your property
-              immediately without any future payment obligations.
+              One Time
             </p>
-
-            <div
-              className={`mt-8 inline-flex rounded-full px-4 py-2 text-sm font-bold
-              ${
-                selected === "Outright"
-                  ? "bg-white/15 text-white"
-                  : "bg-[#ECF8F2] text-[#0F5B3A]"
-              }`}
-            >
-              Fastest Ownership
-            </div>
 
           </div>
 
@@ -123,61 +103,41 @@ function PaymentSelector({ formData, setFormData }) {
           className={cardClass("Installment")}
         >
 
-          <div className="p-8">
+          <div className="relative flex flex-col items-center justify-center py-2 px-1.5">
 
-            <div className="flex justify-between items-start">
+            {selected === "Installment" && (
+              <CheckCircle2
+                size={9}
+                className="absolute top-1.5 right-1.5"
+              />
+            )}
 
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center
-                ${
-                  selected === "Installment"
-                    ? "bg-white"
-                    : "bg-[#ECF8F2]"
-                }`}
-              >
-
-                <CalendarClock
-                  size={34}
-                  strokeWidth={2.3}
-                  className="text-[#0F5B3A]"
-                />
-
-              </div>
-
-              {selected === "Installment" && (
-                <CheckCircle2
-                  size={28}
-                  className="text-white"
-                />
-              )}
-
+            <div
+              className={`w-6 h-6 rounded-md flex items-center justify-center mb-1 ${
+                selected === "Installment"
+                  ? "bg-white"
+                  : "bg-[#ECF8F2]"
+              }`}
+            >
+              <CalendarClock
+                size={12}
+                className="text-[#0F5B3A]"
+              />
             </div>
 
-            <h3 className="text-2xl font-extrabold mt-8">
-              Installment Payment
+            <h3 className="text-[8px] font-bold uppercase tracking-wide leading-none">
+              Installment
             </h3>
 
             <p
-              className={`mt-4 leading-7 ${
+              className={`text-[7px] mt-1 ${
                 selected === "Installment"
                   ? "text-green-100"
-                  : "text-gray-600"
+                  : "text-gray-500"
               }`}
             >
-              Spread your payment across an approved installment
-              plan while securing your property today.
+              Flexible
             </p>
-
-            <div
-              className={`mt-8 inline-flex rounded-full px-4 py-2 text-sm font-bold
-              ${
-                selected === "Installment"
-                  ? "bg-white/15 text-white"
-                  : "bg-[#ECF8F2] text-[#0F5B3A]"
-              }`}
-            >
-              Flexible Payment Plan
-            </div>
 
           </div>
 

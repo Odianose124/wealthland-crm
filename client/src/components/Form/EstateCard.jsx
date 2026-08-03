@@ -1,52 +1,41 @@
-import {
-  MapPin,
-  Ruler,
-  BadgeCheck,
-  Building2,
-  ArrowRight,
-} from "lucide-react";
+import { MapPin, CheckCircle2 } from "lucide-react";
 
 function EstateCard({
   estate,
+  formData,
   selected,
   onClick,
 }) {
   return (
     <div
       onClick={onClick}
-      className={`group overflow-hidden rounded-[32px] cursor-pointer border transition-all duration-500
-      ${
+      className={`overflow-hidden rounded-2xl cursor-pointer transition-all duration-300 border bg-white ${
         selected
-          ? "border-[#0F5B3A] shadow-2xl scale-[1.02]"
-          : "border-gray-200 bg-white hover:-translate-y-2 hover:shadow-2xl hover:border-[#0F5B3A]"
+          ? "border-green-700 shadow-xl ring-2 ring-green-100"
+          : "border-gray-200 hover:border-green-700 hover:shadow-lg"
       }`}
     >
-      {/* Image */}
+      {/* Top Section */}
 
-      <div className="relative h-72 overflow-hidden">
+      <div className="relative">
+
+        {/* Smaller Image */}
 
         <img
           src={estate.image}
           alt={estate.name}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="w-full h-32 md:h-40 object-cover"
         />
 
-        {/* Dark Overlay */}
+        {/* Overlay */}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
 
         {/* Status */}
 
-        <div className="absolute top-5 right-5">
+        <div className="absolute top-3 right-3">
 
-          <span
-            className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase backdrop-blur-md
-            ${
-              selected
-                ? "bg-[#0F5B3A] text-white"
-                : "bg-white/90 text-[#0F5B3A]"
-            }`}
-          >
+          <span className="bg-green-700 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
             {estate.status}
           </span>
 
@@ -56,18 +45,14 @@ function EstateCard({
 
         {selected && (
 
-          <div className="absolute top-5 left-5">
+          <div className="absolute top-3 left-3">
 
-            <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-lg">
+            <div className="bg-white rounded-full p-1 shadow">
 
-              <BadgeCheck
-                size={18}
-                className="text-[#0F5B3A]"
+              <CheckCircle2
+                size={20}
+                className="text-green-700"
               />
-
-              <span className="text-sm font-bold text-[#0F5B3A]">
-                Selected
-              </span>
 
             </div>
 
@@ -75,89 +60,70 @@ function EstateCard({
 
         )}
 
-        {/* Bottom */}
-
-        <div className="absolute bottom-0 left-0 right-0 p-7 text-white">
-
-          <h2 className="text-3xl font-extrabold leading-tight">
-            {estate.name}
-          </h2>
-
-          <div className="flex items-center gap-2 mt-3 text-green-100">
-
-            <MapPin size={17} />
-
-            <span className="text-sm font-medium">
-              {estate.location}
-            </span>
-
-          </div>
-
-        </div>
-
       </div>
 
       {/* Content */}
 
-      <div className="p-7 bg-white">
+      <div className="p-5">
 
-        {/* Type */}
+        {/* Estate Name */}
 
-        <div className="flex items-center gap-3">
+        <h3 className="text-xl md:text-2xl font-extrabold text-[#0F5B3A] leading-tight">
+          {estate.name}
+        </h3>
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+        {/* Location */}
 
-            <Building2
-              size={22}
-              className="text-[#0F5B3A]"
-            />
+        <div className="flex items-center gap-2 mt-2 text-gray-500">
 
-          </div>
+          <MapPin size={16} />
 
-          <div>
-
-            <p className="text-xs uppercase tracking-widest text-gray-400">
-              Property Type
-            </p>
-
-            <h3 className="font-bold text-[#0A472D]">
-              {estate.type}
-            </h3>
-
-          </div>
+          <span className="text-sm">
+            {estate.location}
+          </span>
 
         </div>
 
-        {/* Statistics */}
+        {/* Type */}
 
-        <div className="grid grid-cols-2 gap-4 mt-8">
+        <div className="mt-3">
 
-          <div className="rounded-2xl bg-[#F8FBF9] p-5">
+          <span className="inline-flex items-center rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 border border-green-100">
+            {estate.type}
+          </span>
 
-            <div className="flex items-center gap-2 text-[#0F5B3A]">
+        </div>
 
-              <Ruler size={18} />
+        {/* Divider */}
 
-              <span className="text-sm font-semibold">
-                Plot Size
-              </span>
+        <div className="border-t border-gray-100 my-5"></div>
 
-            </div>
+        {/* Details */}
 
-            <h4 className="mt-3 text-xl font-extrabold text-[#0A472D]">
-              {estate.size}
-            </h4>
+        <div className="flex justify-between items-center">
+
+          <div>
+
+            <p className="text-xs uppercase tracking-wide text-gray-400">
+              Plot Size
+            </p>
+
+           <h4 className="mt-1 text-lg font-bold text-[#0F5B3A]">
+  {selected && formData.property.plotSize
+    ? formData.property.plotSize
+    : estate.size}
+</h4>
 
           </div>
 
-          <div className="rounded-2xl bg-[#FFF9EC] p-5">
+          <div className="text-right">
 
-            <p className="text-sm font-semibold text-[#9A6B00]">
+            <p className="text-xs uppercase tracking-wide text-gray-400">
               Starting From
             </p>
 
-            <h4 className="mt-3 text-xl font-extrabold text-[#C48A00]">
-              {estate.price}
+            <h4 className="mt-1 text-xl font-extrabold text-[#C8A64A]">
+              ₦1,500,000
             </h4>
 
           </div>
@@ -168,24 +134,13 @@ function EstateCard({
 
         <button
           type="button"
-          className={`mt-8 w-full rounded-2xl py-4 font-bold flex items-center justify-center gap-3 transition-all duration-300
-          ${
+          className={`mt-6 w-full rounded-xl py-3 font-semibold transition-all duration-300 ${
             selected
-              ? "bg-gradient-to-r from-[#0F5B3A] to-[#0A472D] text-white shadow-lg"
-              : "bg-[#F3F5F4] text-[#0F5B3A] hover:bg-[#0F5B3A] hover:text-white"
+              ? "bg-green-700 text-white"
+              : "bg-gray-100 text-green-700 hover:bg-green-700 hover:text-white"
           }`}
         >
-          {selected ? (
-            <>
-              <BadgeCheck size={20} />
-              Estate Selected
-            </>
-          ) : (
-            <>
-              Select Estate
-              <ArrowRight size={18} />
-            </>
-          )}
+          {selected ? "✓ Estate Selected" : "Select Estate"}
         </button>
 
       </div>

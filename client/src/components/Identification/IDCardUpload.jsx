@@ -27,58 +27,53 @@ function IDCardUpload({
   };
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Identification
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          IDENTIFICATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Upload Means of Identification
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 leading-7 max-w-3xl">
-          Upload a clear copy of your National ID Card,
-          International Passport, Driver's Licence or
-          Voter's Card.
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A472D]">
+          Upload Means of Identification
         </p>
 
       </div>
 
-      {/* Upload Card */}
+      {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-3">
 
         <div
           onClick={() => fileInput.current.click()}
-          className="cursor-pointer rounded-[28px] border-2 border-dashed border-[#0F5B3A] bg-[#F7FCF8] p-12 transition hover:bg-[#ECF8F2]"
+          className="cursor-pointer rounded-xl border-2 border-dashed border-[#0F5B3A] bg-[#F7FCF8] py-5 px-3 hover:bg-[#ECF8F2] transition"
         >
 
           <div className="flex flex-col items-center text-center">
 
-            <div className="w-20 h-20 rounded-full bg-[#ECF8F2] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-[#ECF8F2] flex items-center justify-center">
 
               <UploadCloud
-                size={40}
+                size={22}
                 className="text-[#0F5B3A]"
               />
 
             </div>
 
-            <h3 className="mt-6 text-2xl font-bold text-[#0A472D]">
+            <h3 className="mt-3 text-[11px] font-bold text-[#0A472D]">
               Click to Upload
             </h3>
 
-            <p className="mt-3 text-gray-500 max-w-md leading-7">
-              Drag & drop your identification here or click
-              to browse your device.
+            <p className="mt-1 text-[9px] text-gray-500 leading-4 max-w-[180px]">
+              JPG, PNG or PDF
             </p>
 
-            <div className="mt-6 inline-flex rounded-full bg-[#0F5B3A] px-6 py-3 text-white font-semibold">
+            <div className="mt-3 rounded-lg bg-[#0F5B3A] px-3 py-2 text-[10px] font-semibold text-white">
               Browse Files
             </div>
 
@@ -98,23 +93,23 @@ function IDCardUpload({
 
         {formData.identification.idCard && (
 
-          <div className="mt-8 rounded-2xl border border-green-200 bg-[#ECF8F2] p-5 flex items-center justify-between">
+          <div className="mt-3 rounded-xl border border-green-200 bg-[#ECF8F2] p-3 flex justify-between items-center">
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
 
               <FileText
+                size={18}
                 className="text-[#0F5B3A]"
-                size={28}
               />
 
               <div>
 
-                <h4 className="font-bold text-[#0A472D]">
+                <p className="text-[10px] font-bold text-[#0A472D]">
                   {formData.identification.idCard.name}
-                </h4>
+                </p>
 
-                <p className="text-sm text-gray-600">
-                  File selected successfully
+                <p className="text-[9px] text-gray-500">
+                  Uploaded successfully
                 </p>
 
               </div>
@@ -122,27 +117,25 @@ function IDCardUpload({
             </div>
 
             <CheckCircle2
+              size={18}
               className="text-green-600"
-              size={30}
             />
 
           </div>
 
         )}
 
-        {/* Image Preview */}
+        {/* Preview */}
 
         {formData.identification.idCard &&
           formData.identification.idCard.type.startsWith("image/") && (
 
-            <div className="mt-8">
+            <div className="mt-3 flex justify-center">
 
               <img
-                src={URL.createObjectURL(
-                  formData.identification.idCard
-                )}
-                alt="ID Preview"
-                className="rounded-3xl border border-gray-200 shadow-lg max-h-[420px] object-cover"
+                src={URL.createObjectURL(formData.identification.idCard)}
+                alt="Preview"
+                className="w-32 h-32 rounded-xl border border-gray-200 object-cover"
               />
 
             </div>
@@ -151,25 +144,24 @@ function IDCardUpload({
 
         {/* Footer */}
 
-        <div className="mt-8 rounded-2xl bg-[#ECF8F2] border border-green-100 p-5 flex gap-4">
+        <div className="mt-3 pt-2 border-t border-gray-100 flex justify-between items-center">
 
-          <ShieldCheck
-            className="text-[#0F5B3A] mt-1"
-            size={24}
-          />
+          <div className="flex items-center gap-1">
 
-          <div>
+            <ShieldCheck
+              size={12}
+              className="text-[#0F5B3A]"
+            />
 
-            <h4 className="font-bold text-[#0A472D]">
-              Secure Upload
-            </h4>
-
-            <p className="text-gray-600 mt-2 leading-7">
-              Your document is securely encrypted and stored.
-              Accepted formats are JPG, PNG and PDF.
-            </p>
+            <span className="text-[9px] text-gray-500">
+              JPG, PNG & PDF
+            </span>
 
           </div>
+
+          <span className="text-[9px] font-semibold text-[#0F5B3A]">
+            Required
+          </span>
 
         </div>
 

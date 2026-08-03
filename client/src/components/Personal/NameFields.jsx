@@ -18,54 +18,56 @@ function NameFields({
   };
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Full Legal Name
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-3xl leading-7">
-          Enter your names exactly as they appear on your National ID,
-          International Passport, Driver's Licence or any valid government
-          identification.
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A472D]">
+          Full Legal Name
         </p>
 
       </div>
 
       {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-3">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-8">
+        {/* Card Header */}
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+        <div className="flex items-center gap-2 mb-3">
+
+          <div className="w-7 h-7 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
             <UserRound
-              size={22}
+              size={14}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Applicant's Name
+          <span className="text-[10px] font-bold text-[#0A472D]">
+            Applicant's Name
+          </span>
 
-        </label>
+        </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        {/* Inputs */}
+
+        <div className="grid grid-cols-3 gap-2">
 
           {/* Surname */}
 
           <div>
 
-            <label className="block mb-3 font-semibold text-[#0A472D]">
+            <label className="block mb-1 text-[9px] font-semibold text-gray-600">
               Surname
             </label>
 
@@ -73,13 +75,10 @@ function NameFields({
               type="text"
               value={formData.personal.surname}
               onChange={(e) =>
-                handleChange(
-                  "surname",
-                  e.target.value
-                )
+                handleChange("surname", e.target.value)
               }
-              placeholder="Enter your surname"
-              className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
+              placeholder="Surname"
+              className="w-full rounded-lg border border-gray-200 bg-[#FAFBFA] px-2 py-2 text-[11px] outline-none transition focus:border-[#0F5B3A] focus:ring-2 focus:ring-green-100"
             />
 
           </div>
@@ -88,7 +87,7 @@ function NameFields({
 
           <div>
 
-            <label className="block mb-3 font-semibold text-[#0A472D]">
+            <label className="block mb-1 text-[9px] font-semibold text-gray-600">
               First Name
             </label>
 
@@ -96,13 +95,10 @@ function NameFields({
               type="text"
               value={formData.personal.firstName}
               onChange={(e) =>
-                handleChange(
-                  "firstName",
-                  e.target.value
-                )
+                handleChange("firstName", e.target.value)
               }
-              placeholder="Enter your first name"
-              className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
+              placeholder="First Name"
+              className="w-full rounded-lg border border-gray-200 bg-[#FAFBFA] px-2 py-2 text-[11px] outline-none transition focus:border-[#0F5B3A] focus:ring-2 focus:ring-green-100"
             />
 
           </div>
@@ -111,47 +107,42 @@ function NameFields({
 
           <div>
 
-            <label className="block mb-3 font-semibold text-[#0A472D]">
-              Middle / Other Name
+            <label className="block mb-1 text-[9px] font-semibold text-gray-600">
+              Other Name
             </label>
 
             <input
               type="text"
               value={formData.personal.otherName}
               onChange={(e) =>
-                handleChange(
-                  "otherName",
-                  e.target.value
-                )
+                handleChange("otherName", e.target.value)
               }
               placeholder="Optional"
-              className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-[#FAFBFA] px-2 py-2 text-[11px] outline-none transition focus:border-[#0F5B3A] focus:ring-2 focus:ring-green-100"
             />
 
           </div>
 
         </div>
 
-        {/* Information Box */}
+        {/* Information */}
 
-        <div className="mt-10 rounded-2xl bg-[#ECF8F2] border border-green-100 p-5 flex items-start gap-4">
+        <div className="mt-3 rounded-lg bg-[#ECF8F2] border border-green-100 p-2 flex gap-2">
 
           <BadgeCheck
-            size={22}
-            className="text-[#0F5B3A] mt-1 flex-shrink-0"
+            size={13}
+            className="text-[#0F5B3A] mt-0.5 flex-shrink-0"
           />
 
           <div>
 
-            <h4 className="font-bold text-[#0A472D]">
+            <h4 className="text-[10px] font-bold text-[#0A472D]">
               Important
             </h4>
 
-            <p className="text-gray-600 leading-7 mt-2">
-              Your names should exactly match the names on your
-              identification documents. Incorrect spelling may delay
-              documentation, allocation or Certificate of Occupancy
-              processing.
+            <p className="text-[9px] leading-4 text-gray-600 mt-1">
+              Ensure your names exactly match the names on your
+              government-issued identification documents.
             </p>
 
           </div>
@@ -160,13 +151,13 @@ function NameFields({
 
         {/* Footer */}
 
-        <div className="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
+        <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-100">
 
-          <p className="text-sm text-gray-500">
-            Fields marked as required should match your legal identity.
-          </p>
+          <span className="text-[9px] text-gray-500">
+            Use your legal names.
+          </span>
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+          <span className="text-[9px] font-semibold text-[#0F5B3A]">
             Required
           </span>
 

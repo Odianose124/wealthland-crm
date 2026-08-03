@@ -2,45 +2,47 @@ import { MapPinned } from "lucide-react";
 
 function AddressField({ formData, setFormData }) {
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
+
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Residential Address
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Please enter your complete residential address as it appears on
-          your official documents. This information will be used for
-          correspondence and property documentation.
+        <p className="text-[10px] md:text-[11px] font-bold tracking-[0.12em] uppercase text-[#0A472D]">
+          Residential Address
         </p>
 
       </div>
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      {/* Card */}
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-5">
+      <div className="bg-white rounded-xl border border-gray-200 p-4">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+        <div className="flex items-center gap-2 mb-3">
+
+          <div className="w-7 h-7 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
             <MapPinned
-              size={22}
+              size={14}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Residential Address
+          <span className="text-[11px] font-semibold text-[#0A472D]">
+            Residential Address
+          </span>
 
-        </label>
+        </div>
 
         <textarea
-          rows={6}
+          rows={3}
           value={formData.personal.address}
           onChange={(e) =>
             setFormData((prev) => ({
@@ -51,17 +53,35 @@ function AddressField({ formData, setFormData }) {
               },
             }))
           }
-          placeholder="House Number, Street Name, Area, City, State"
-          className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] leading-8 transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none resize-none"
+          placeholder="House No, Street, Area, City, State"
+          className="
+            w-full
+            rounded-xl
+            border
+            border-gray-200
+            bg-[#FAFBFA]
+            px-3
+            py-3
+            text-[12px]
+            leading-6
+            outline-none
+            resize-none
+            transition-all
+            duration-300
+            focus:border-[#0F5B3A]
+            focus:bg-white
+            focus:ring-2
+            focus:ring-green-100
+          "
         />
 
-        <div className="mt-4 flex justify-between items-center">
+        <div className="flex items-center justify-between mt-2">
 
-          <p className="text-sm text-gray-500">
-            Enter your complete residential address.
-          </p>
+          <span className="text-[10px] text-gray-500">
+            Enter your complete address.
+          </span>
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+          <span className="text-[10px] font-semibold text-[#0F5B3A]">
             Required
           </span>
 

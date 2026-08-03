@@ -8,11 +8,13 @@ import {
 
 import Button from "../../ui/Button";
 
+
 import IDTypeSelector from "../../Identification/IDTypeSelector";
 import IDNumberField from "../../Identification/IDNumberField";
 import PassportUpload from "../../Identification/PassportUpload";
 import IDCardUpload from "../../Identification/IDCardUpload";
 import UploadPreview from "../../Identification/UploadPreview";
+
 
 
 function IdentificationStep({
@@ -25,69 +27,78 @@ function IdentificationStep({
 
   return (
 
-    <section className="mt-12 space-y-8">
+    <section className="mt-8 space-y-6">
 
 
 
       {/* Header */}
 
 
-      <div className="
-        rounded-[35px]
-        bg-gradient-to-br
-        from-[#0F5B3A]
-        to-[#0A472D]
-        p-8
-        md:p-10
-        text-white
-        shadow-xl
-      ">
+      <div className="mb-4">
 
 
-        <div className="
-          flex
-          items-center
-          gap-4
-          mb-5
-        ">
-
-
-          <div className="
-            w-14
-            h-14
-            rounded-2xl
-            bg-white/20
+        <div
+          className="
             flex
             items-center
-            justify-center
-          ">
+            gap-3
+          "
+        >
+
+
+          <div
+            className="
+              w-9
+              h-9
+              md:w-11
+              md:h-11
+              rounded-xl
+              bg-[#ECF8F2]
+              flex
+              items-center
+              justify-center
+            "
+          >
 
             <ShieldCheck
-              size={30}
+              size={18}
+              className="text-[#0F5B3A]"
             />
 
           </div>
 
 
+
+
+
           <div>
 
 
-            <h1 className="
-              text-3xl
-              font-extrabold
-            ">
+            <h1
+              className="
+                text-xl
+                md:text-2xl
+                font-extrabold
+                text-[#0A472D]
+              "
+            >
 
               Identification Verification
 
             </h1>
 
 
-            <p className="
-              text-green-100
-              mt-1
-            ">
 
-              Upload your documents to complete your application.
+            <p
+              className="
+                text-gray-500
+                text-xs
+                md:text-sm
+                mt-1
+              "
+            >
+
+              Upload your identification documents
 
             </p>
 
@@ -95,20 +106,24 @@ function IdentificationStep({
           </div>
 
 
+
         </div>
 
 
 
 
-        <p className="
-          text-green-100
-          leading-8
-          max-w-3xl
-        ">
 
-          Your identification documents help us verify your
-          ownership record and maintain a secure estate
-          subscription database.
+        <p
+          className="
+            text-gray-500
+            text-xs
+            md:text-sm
+            mt-3
+            leading-5
+          "
+        >
+
+          Provide valid identification details for verification.
 
         </p>
 
@@ -119,18 +134,27 @@ function IdentificationStep({
 
 
 
-      {/* Document Form */}
 
 
-      <div className="
-        bg-white
-        rounded-[35px]
-        border
-        border-gray-200
-        shadow-lg
-        p-6
-        md:p-10
-      ">
+
+
+      {/* Form Container */}
+
+
+      <div
+        className="
+          bg-white
+          rounded-[25px]
+          border
+          border-gray-200
+          shadow-lg
+          p-3
+          md:p-8
+          space-y-5
+        "
+      >
+
+
 
 
         <IDTypeSelector
@@ -140,6 +164,10 @@ function IdentificationStep({
           setFormData={setFormData}
 
         />
+
+
+
+
 
 
 
@@ -153,28 +181,53 @@ function IdentificationStep({
 
 
 
-        <PassportUpload
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
-
-
-
-        <IDCardUpload
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
 
 
 
 
-        {/* Preview */}
+
+        {/* Upload Section */}
+
+
+        <div
+          className="
+            grid
+            grid-cols-1
+            md:grid-cols-2
+            gap-4
+          "
+        >
+
+
+
+          <PassportUpload
+
+            formData={formData}
+
+            setFormData={setFormData}
+
+          />
+
+
+
+
+          <IDCardUpload
+
+            formData={formData}
+
+            setFormData={setFormData}
+
+          />
+
+
+
+        </div>
+
+
+
+
+
+
 
 
         <UploadPreview
@@ -193,54 +246,52 @@ function IdentificationStep({
 
 
 
+
+
       {/* Verification Notice */}
 
 
-      <div className="
-        rounded-3xl
-        bg-[#ECF8F2]
-        border
-        border-green-100
-        p-6
-        flex
-        gap-4
-      ">
+
+      <div
+        className="
+          rounded-2xl
+          bg-[#ECF8F2]
+          border
+          border-green-100
+          p-4
+          flex
+          gap-3
+        "
+      >
 
 
         <FileCheck
-          className="text-[#0F5B3A] mt-1"
-          size={26}
+
+          size={20}
+
+          className="
+            text-[#0F5B3A]
+            flex-shrink-0
+          "
+
         />
 
 
-        <div>
 
 
-          <h3 className="
-            font-bold
-            text-[#0A472D]
-          ">
-
-            Document Verification
-
-          </h3>
-
-
-
-          <p className="
+        <p
+          className="
+            text-xs
+            md:text-sm
             text-gray-600
-            mt-2
-            leading-7
-          ">
+            leading-5
+          "
+        >
 
-            Please ensure your uploaded documents are clear
-            and readable. Blurry documents may delay your
-            subscription approval.
+          Ensure your documents are clear and readable before submission.
 
-          </p>
+        </p>
 
-
-        </div>
 
 
       </div>
@@ -251,30 +302,38 @@ function IdentificationStep({
 
 
 
+
+
       {/* Navigation */}
 
 
-      <div className="
-        flex
-        justify-between
-        gap-5
-      ">
+
+      <div
+        className="
+          flex
+          justify-between
+          gap-3
+        "
+      >
+
 
 
 
         <Button
+
           onClick={prevStep}
+
         >
 
-          <span className="
-            flex
-            items-center
-            gap-2
-          ">
+          <span
+            className="
+              flex
+              items-center
+              gap-1
+            "
+          >
 
-            <ArrowLeft
-              size={18}
-            />
+            <ArrowLeft size={16}/>
 
             Back
 
@@ -287,21 +346,25 @@ function IdentificationStep({
 
 
 
+
+
         <Button
+
           onClick={nextStep}
+
         >
 
-          <span className="
-            flex
-            items-center
-            gap-2
-          ">
+          <span
+            className="
+              flex
+              items-center
+              gap-1
+            "
+          >
 
             Continue
 
-            <ArrowRight
-              size={18}
-            />
+            <ArrowRight size={16}/>
 
           </span>
 
@@ -311,7 +374,10 @@ function IdentificationStep({
 
 
 
+
       </div>
+
+
 
 
 

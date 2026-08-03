@@ -1,113 +1,229 @@
 import {
   Globe2,
-  BadgeCheck,
+  ChevronDown,
 } from "lucide-react";
+
 
 function NationalityField({
   formData,
   setFormData,
 }) {
-  return (
-    <section className="space-y-6">
 
-      {/* Header */}
+
+  const nationalities = [
+    "Nigerian",
+    "Ghanaian",
+    "American",
+    "British",
+    "Canadian",
+    "South African",
+    "Other",
+  ];
+
+
+  return (
+
+    <section className="space-y-3">
+
+
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="
+          uppercase
+          tracking-[0.15em]
+          text-[9px]
+          font-semibold
+          text-[#0F5B3A]
+        ">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
+
+        <div className="h-5"></div>
+
+
+        <p className="
+          text-[11px]
+          font-bold
+          uppercase
+          tracking-[0.12em]
+          text-[#0A472D]
+        ">
           Nationality
-        </h2>
-
-        <p className="text-gray-500 mt-3 max-w-3xl leading-7">
-          Kindly state your nationality exactly as it appears on your
-          official identification documents or international passport.
         </p>
+
 
       </div>
 
+
+
+
+
       {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="
+        bg-white
+        rounded-xl
+        border
+        border-gray-200
+        p-3
+      ">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-6">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+        <div className="
+          flex
+          items-center
+          gap-2
+          mb-3
+        ">
+
+
+          <div className="
+            w-8
+            h-8
+            rounded-lg
+            bg-[#ECF8F2]
+            flex
+            items-center
+            justify-center
+          ">
 
             <Globe2
-              size={22}
+              size={16}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Nationality
 
-        </label>
+          <span className="
+            text-[11px]
+            font-bold
+            text-[#0A472D]
+          ">
+            Country
+          </span>
 
-        <input
-          type="text"
-          value={formData.personal.nationality}
-          onChange={(e) =>
-            setFormData((prev) => ({
-              ...prev,
-              personal: {
-                ...prev.personal,
-                nationality: e.target.value,
-              },
-            }))
-          }
-          placeholder="e.g. Nigerian"
-          className="w-full rounded-3xl border-2 border-gray-200 bg-[#FAFBFA] px-6 py-5 text-[16px] transition-all duration-300 focus:border-[#0F5B3A] focus:bg-white focus:ring-4 focus:ring-green-100 outline-none"
-        />
-
-        {/* Information */}
-
-        <div className="mt-8 rounded-2xl bg-[#ECF8F2] border border-green-100 p-5 flex items-start gap-4">
-
-          <BadgeCheck
-            size={22}
-            className="text-[#0F5B3A] mt-1 flex-shrink-0"
-          />
-
-          <div>
-
-            <h4 className="font-bold text-[#0A472D]">
-              Official Record
-            </h4>
-
-            <p className="text-gray-600 leading-7 mt-2">
-              Your nationality should correspond with your
-              government-issued identification documents. This
-              information is required for proper documentation and
-              customer verification.
-            </p>
-
-          </div>
 
         </div>
 
-        {/* Footer */}
 
-        <div className="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
 
-          <p className="text-sm text-gray-500">
-            Ensure this information is accurate before proceeding.
-          </p>
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+
+
+        <div className="relative">
+
+
+          <select
+            value={formData.personal.nationality}
+            onChange={(e)=>
+              setFormData((prev)=>({
+                ...prev,
+                personal:{
+                  ...prev.personal,
+                  nationality:e.target.value,
+                }
+              }))
+            }
+            className="
+              w-full
+              appearance-none
+              rounded-xl
+              border
+              border-gray-200
+              bg-[#FAFBFA]
+              px-3
+              py-3
+              pr-8
+              text-[11px]
+              font-medium
+              outline-none
+              focus:border-[#0F5B3A]
+              focus:ring-2
+              focus:ring-green-100
+            "
+          >
+
+
+            {nationalities.map((country)=>(
+
+              <option
+                key={country}
+                value={country}
+              >
+                {country}
+              </option>
+
+            ))}
+
+
+          </select>
+
+
+
+          <ChevronDown
+            size={14}
+            className="
+              absolute
+              right-3
+              top-1/2
+              -translate-y-1/2
+              text-[#0F5B3A]
+              pointer-events-none
+            "
+          />
+
+
+        </div>
+
+
+
+
+
+
+        <div className="
+          flex
+          justify-between
+          items-center
+          mt-3
+          pt-2
+          border-t
+          border-gray-100
+        ">
+
+
+          <span className="
+            text-[9px]
+            text-gray-500
+          ">
+            Official document
+          </span>
+
+
+          <span className="
+            text-[9px]
+            font-semibold
+            text-[#0F5B3A]
+          ">
             Required
           </span>
 
+
         </div>
+
+
 
       </div>
 
+
     </section>
+
   );
+
 }
+
 
 export default NationalityField;

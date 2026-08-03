@@ -1,8 +1,6 @@
 import {
   UserRound,
-  Mars,
-  Venus,
-  CheckCircle2,
+  ChevronDown,
 } from "lucide-react";
 
 function GenderSelector({
@@ -10,169 +8,91 @@ function GenderSelector({
   setFormData,
 }) {
   const genders = [
-    {
-      name: "Male",
-      icon: Mars,
-      description:
-        "Select if you are male.",
-    },
-    {
-      name: "Female",
-      icon: Venus,
-      description:
-        "Select if you are female.",
-    },
+    "Male",
+    "Female",
   ];
 
-  const handleSelect = (gender) => {
-    setFormData((prev) => ({
-      ...prev,
-      personal: {
-        ...prev.personal,
-        gender,
-      },
-    }));
-  };
-
   return (
-    <section className="space-y-6">
+    <section className="space-y-3">
 
-      {/* Header */}
+      {/* Heading */}
 
       <div>
 
-        <p className="uppercase tracking-[0.2em] text-sm font-bold text-[#0F5B3A]">
-          Personal Information
+        <p className="uppercase tracking-[0.15em] text-[9px] font-semibold text-[#0F5B3A]">
+          PERSONAL INFORMATION
         </p>
 
-        <h2 className="text-3xl font-extrabold text-[#0A472D] mt-2">
-          Gender
-        </h2>
+        <div className="h-5"></div>
 
-        <p className="text-gray-500 mt-3 max-w-2xl leading-7">
-          Select your gender exactly as it appears on your official
-          identification documents.
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0A472D]">
+          Gender
         </p>
 
       </div>
 
       {/* Card */}
 
-      <div className="bg-white rounded-[30px] border border-gray-200 shadow-xl p-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-3">
 
-        <label className="flex items-center gap-3 text-lg font-bold text-[#0A472D] mb-8">
+        <div className="relative">
 
-          <div className="w-12 h-12 rounded-2xl bg-[#ECF8F2] flex items-center justify-center">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-[#ECF8F2] flex items-center justify-center">
 
             <UserRound
-              size={22}
+              size={14}
               className="text-[#0F5B3A]"
             />
 
           </div>
 
-          Select Gender
+          <select
+            value={formData.personal.gender}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                personal: {
+                  ...prev.personal,
+                  gender: e.target.value,
+                },
+              }))
+            }
+            className="w-full appearance-none rounded-xl border border-gray-200 bg-white pl-12 pr-10 py-2.5 text-[12px] font-medium text-[#0A472D] focus:border-[#0F5B3A] focus:ring-2 focus:ring-green-100 outline-none"
+          >
 
-        </label>
+            <option value="">
+              Select Gender
+            </option>
 
-        <div className="grid md:grid-cols-2 gap-8">
+            {genders.map((gender) => (
 
-          {genders.map((item) => {
-
-            const Icon = item.icon;
-
-            const selected =
-              formData.personal.gender === item.name;
-
-            return (
-
-              <div
-                key={item.name}
-                onClick={() =>
-                  handleSelect(item.name)
-                }
-                className={`cursor-pointer rounded-[28px] border transition-all duration-300 overflow-hidden
-                ${
-                  selected
-                    ? "bg-gradient-to-br from-[#0F5B3A] to-[#0A472D] border-[#0F5B3A] text-white shadow-2xl scale-[1.03]"
-                    : "bg-white border-gray-200 hover:border-[#0F5B3A] hover:-translate-y-1 hover:shadow-xl"
-                }`}
+              <option
+                key={gender}
+                value={gender}
               >
+                {gender}
+              </option>
 
-                <div className="p-8">
+            ))}
 
-                  <div className="flex justify-between">
+          </select>
 
-                    <div
-                      className={`w-16 h-16 rounded-2xl flex items-center justify-center
-                      ${
-                        selected
-                          ? "bg-white"
-                          : "bg-[#ECF8F2]"
-                      }`}
-                    >
-
-                      <Icon
-                        size={30}
-                        className="text-[#0F5B3A]"
-                      />
-
-                    </div>
-
-                    {selected && (
-
-                      <CheckCircle2
-                        size={26}
-                        className="text-white"
-                      />
-
-                    )}
-
-                  </div>
-
-                  <h3 className="text-2xl font-bold mt-8">
-                    {item.name}
-                  </h3>
-
-                  <p
-                    className={`mt-3 leading-7 ${
-                      selected
-                        ? "text-green-100"
-                        : "text-gray-600"
-                    }`}
-                  >
-                    {item.description}
-                  </p>
-
-                  <div
-                    className={`inline-flex mt-8 rounded-full px-4 py-2 text-sm font-bold
-                    ${
-                      selected
-                        ? "bg-white/15 text-white"
-                        : "bg-[#ECF8F2] text-[#0F5B3A]"
-                    }`}
-                  >
-                    {selected
-                      ? "Selected"
-                      : "Click to Select"}
-                  </div>
-
-                </div>
-
-              </div>
-
-            );
-          })}
+          <ChevronDown
+            size={16}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0F5B3A] pointer-events-none"
+          />
 
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center">
+        {/* Footer */}
 
-          <p className="text-sm text-gray-500">
-            This information should match your official records.
-          </p>
+        <div className="flex justify-between items-center mt-3 pt-2 border-t border-gray-100">
 
-          <span className="text-sm font-semibold text-[#0F5B3A]">
+          <span className="text-[8px] text-gray-500">
+            Must match your official records.
+          </span>
+
+          <span className="text-[8px] font-semibold text-[#0F5B3A]">
             Required
           </span>
 

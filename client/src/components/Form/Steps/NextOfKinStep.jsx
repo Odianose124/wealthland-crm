@@ -28,42 +28,32 @@ function NextOfKinStep({
 
   return (
 
-    <section className="mt-12 space-y-8">
+    <section className="mt-8 space-y-6">
 
 
 
       {/* Header */}
 
-      <div
-        className="
-          rounded-[35px]
-          bg-gradient-to-br
-          from-[#0F5B3A]
-          to-[#0A472D]
-          p-8
-          md:p-10
-          text-white
-          shadow-xl
-        "
-      >
+      <div className="mb-4">
 
 
         <div
           className="
             flex
             items-center
-            gap-4
-            mb-5
+            gap-3
           "
         >
 
 
           <div
             className="
-              w-14
-              h-14
-              rounded-2xl
-              bg-white/20
+              w-9
+              h-9
+              md:w-11
+              md:h-11
+              rounded-xl
+              bg-[#ECF8F2]
               flex
               items-center
               justify-center
@@ -71,35 +61,43 @@ function NextOfKinStep({
           >
 
             <UsersRound
-              size={30}
+              size={18}
+              className="text-[#0F5B3A]"
             />
 
           </div>
 
 
 
+
           <div>
+
 
             <h1
               className="
-                text-3xl
+                text-xl
+                md:text-2xl
                 font-extrabold
+                text-[#0A472D]
               "
             >
 
-              Next of Kin Information
+              Next Of Kin Information
 
             </h1>
 
 
+
             <p
               className="
-                text-green-100
+                text-gray-500
+                text-xs
+                md:text-sm
                 mt-1
               "
             >
 
-              Provide details of your emergency contact person.
+              Tell us about your emergency contact
 
             </p>
 
@@ -107,24 +105,27 @@ function NextOfKinStep({
           </div>
 
 
+
         </div>
+
 
 
 
 
         <p
           className="
-            text-green-100
-            leading-8
-            max-w-3xl
+            text-gray-500
+            text-xs
+            md:text-sm
+            mt-3
+            leading-5
           "
         >
 
-          Your next of kin information helps Wealthland Estate
-          maintain proper ownership records and provide a trusted
-          contact person when required.
+          Provide your next of kin information
 
         </p>
+
 
 
       </div>
@@ -141,16 +142,21 @@ function NextOfKinStep({
       <div
         className="
           bg-white
-          rounded-[35px]
+          rounded-[25px]
           border
           border-gray-200
           shadow-lg
-          p-6
-          md:p-10
+          p-3
+          md:p-8
+          space-y-5
         "
       >
 
 
+
+
+
+        {/* Full Name */}
 
         <FullNameField
 
@@ -162,45 +168,87 @@ function NextOfKinStep({
 
 
 
-        <RelationshipField
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
 
 
 
-        <PhoneField
 
-          formData={formData}
+        {/* Relationship + Phone */}
 
-          setFormData={setFormData}
-
-        />
-
-
-
-        <EmailField
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-2
+          "
+        >
 
 
+          <RelationshipField
 
-        <OccupationField
+            formData={formData}
 
-          formData={formData}
+            setFormData={setFormData}
 
-          setFormData={setFormData}
-
-        />
+          />
 
 
+
+          <PhoneField
+
+            formData={formData}
+
+            setFormData={setFormData}
+
+          />
+
+
+        </div>
+
+
+
+
+
+
+
+        {/* Email + Occupation */}
+
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-2
+          "
+        >
+
+
+          <EmailField
+
+            formData={formData}
+
+            setFormData={setFormData}
+
+          />
+
+
+
+          <OccupationField
+
+            formData={formData}
+
+            setFormData={setFormData}
+
+          />
+
+
+        </div>
+
+
+
+
+
+
+
+        {/* Address */}
 
         <AddressField
 
@@ -220,26 +268,35 @@ function NextOfKinStep({
 
 
 
+
+
       {/* Security Notice */}
 
 
       <div
         className="
-          rounded-3xl
+          rounded-2xl
           bg-[#ECF8F2]
           border
           border-green-100
-          p-6
+          p-4
           flex
-          gap-4
+          gap-3
         "
       >
 
 
         <ShieldCheck
-          size={26}
-          className="text-[#0F5B3A] mt-1"
+
+          size={20}
+
+          className="
+            text-[#0F5B3A]
+            flex-shrink-0
+          "
+
         />
+
 
 
 
@@ -250,6 +307,7 @@ function NextOfKinStep({
             className="
               font-bold
               text-[#0A472D]
+              text-sm
             "
           >
 
@@ -259,24 +317,31 @@ function NextOfKinStep({
 
 
 
+
+
           <p
             className="
               text-gray-600
-              mt-2
-              leading-7
+              text-xs
+              md:text-sm
+              mt-1
+              leading-5
             "
           >
 
-            Your next of kin details are stored securely and
-            only used for official estate documentation purposes.
+            Your next of kin details are securely stored and used
+            only for official estate documentation purposes.
 
           </p>
+
 
 
         </div>
 
 
       </div>
+
+
 
 
 
@@ -291,29 +356,33 @@ function NextOfKinStep({
         className="
           flex
           justify-between
-          gap-5
+          gap-3
         "
       >
 
 
 
+
         <Button
+
           onClick={prevStep}
+
         >
+
 
           <span
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
-            <ArrowLeft
-              size={18}
-            />
+
+            <ArrowLeft size={16}/>
 
             Back
+
 
           </span>
 
@@ -324,25 +393,33 @@ function NextOfKinStep({
 
 
 
+
+
         <Button
+
           onClick={nextStep}
+
         >
+
+
 
           <span
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
+
             Continue
 
-            <ArrowRight
-              size={18}
-            />
+
+            <ArrowRight size={16}/>
+
 
           </span>
+
 
 
         </Button>
@@ -350,6 +427,8 @@ function NextOfKinStep({
 
 
       </div>
+
+
 
 
 

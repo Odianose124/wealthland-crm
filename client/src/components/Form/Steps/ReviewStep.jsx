@@ -31,46 +31,32 @@ function ReviewStep({
 
   return (
 
-    <section className="mt-12 space-y-8">
-
-
-
+    <section className="mt-8 space-y-6">
 
 
 
       {/* Header */}
 
-
-      <div
-        className="
-          rounded-[35px]
-          bg-gradient-to-br
-          from-[#0F5B3A]
-          to-[#0A472D]
-          p-8
-          md:p-10
-          text-white
-          shadow-xl
-        "
-      >
+      <div className="mb-6">
 
 
         <div
           className="
             flex
             items-center
-            gap-4
-            mb-5
+            gap-3
           "
         >
 
 
           <div
             className="
-              w-14
-              h-14
-              rounded-2xl
-              bg-white/20
+              w-10
+              h-10
+              md:w-12
+              md:h-12
+              rounded-xl
+              bg-[#ECF8F2]
               flex
               items-center
               justify-center
@@ -78,7 +64,8 @@ function ReviewStep({
           >
 
             <ClipboardCheck
-              size={30}
+              size={22}
+              className="text-[#0F5B3A]"
             />
 
           </div>
@@ -90,9 +77,10 @@ function ReviewStep({
 
             <h1
               className="
-                text-3xl
-                md:text-4xl
+                text-xl
+                md:text-2xl
                 font-extrabold
+                text-[#0A472D]
               "
             >
 
@@ -101,9 +89,12 @@ function ReviewStep({
             </h1>
 
 
+
             <p
               className="
-                text-green-100
+                text-xs
+                md:text-sm
+                text-gray-500
                 mt-1
               "
             >
@@ -121,10 +112,14 @@ function ReviewStep({
 
 
 
+
         <p
           className="
-            text-green-100
-            leading-8
+            text-gray-500
+            text-xs
+            md:text-sm
+            mt-3
+            leading-5
             max-w-3xl
           "
         >
@@ -136,6 +131,7 @@ function ReviewStep({
         </p>
 
 
+
       </div>
 
 
@@ -144,9 +140,7 @@ function ReviewStep({
 
 
 
-
-
-      {/* Property */}
+      {/* Property Information */}
 
 
       <ReviewSection title="Property Information">
@@ -154,58 +148,62 @@ function ReviewStep({
 
         <Home
           className="text-[#0F5B3A]"
-          size={26}
+          size={22}
         />
 
 
 
-        <p>
-          <strong>Estate:</strong>{" "}
-          {formData.property.estate || "-"}
-        </p>
+        <div className="space-y-2 text-sm md:text-base">
+
+
+          <p>
+            <strong>Estate:</strong>{" "}
+            {formData.property.estate || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Plot Type:</strong>{" "}
-          {formData.property.plotType || "-"}
-        </p>
+          <p>
+            <strong>Plot Type:</strong>{" "}
+            {formData.property.plotType || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Plot Size:</strong>{" "}
-          {formData.property.plotSize || "-"}
-        </p>
+          <p>
+            <strong>Plot Size:</strong>{" "}
+            {formData.property.plotSize || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Number of Plots:</strong>{" "}
-          {formData.property.plots}
-        </p>
+          <p>
+            <strong>Number of Plots:</strong>{" "}
+            {formData.property.plots}
+          </p>
 
 
 
-        <p>
-          <strong>Payment:</strong>{" "}
-          {formData.property.payment || "-"}
-        </p>
+          <p>
+            <strong>Payment:</strong>{" "}
+            {formData.property.payment || "-"}
+          </p>
 
 
 
-        {
-          formData.property.payment === "Installment" && (
+          {
+            formData.property.payment === "Installment" && (
 
-            <p>
+              <p>
+                <strong>Payment Plan:</strong>{" "}
+                {formData.property.paymentPlan || "-"}
+              </p>
 
-              <strong>Payment Plan:</strong>{" "}
-              {formData.property.paymentPlan || "-"}
+            )
+          }
 
-            </p>
 
-          )
-        }
+        </div>
 
 
       </ReviewSection>
@@ -217,8 +215,7 @@ function ReviewStep({
 
 
 
-
-      {/* Personal */}
+      {/* Personal Information */}
 
 
       <ReviewSection title="Personal Information">
@@ -226,72 +223,70 @@ function ReviewStep({
 
         <UserRound
           className="text-[#0F5B3A]"
-          size={26}
+          size={22}
         />
 
 
 
-        <p>
-          <strong>Name:</strong>{" "}
-          {formData.personal.title}{" "}
-          {formData.personal.firstName}{" "}
-          {formData.personal.surname}
-        </p>
+        <div className="space-y-2 text-sm md:text-base">
+
+
+          <p>
+            <strong>Name:</strong>{" "}
+            {formData.personal.title}{" "}
+            {formData.personal.firstName}{" "}
+            {formData.personal.surname}
+          </p>
 
 
 
-        <p>
-          <strong>Gender:</strong>{" "}
-          {formData.personal.gender || "-"}
-        </p>
+          <p>
+            <strong>Gender:</strong>{" "}
+            {formData.personal.gender || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Date Of Birth:</strong>{" "}
-          {formData.personal.dob || "-"}
-        </p>
+          <p>
+            <strong>Date Of Birth:</strong>{" "}
+            {formData.personal.dob || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Occupation:</strong>{" "}
-          {formData.personal.occupation || "-"}
-        </p>
+          <p>
+            <strong>Occupation:</strong>{" "}
+            {formData.personal.occupation || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Phone:</strong>{" "}
-          {formData.personal.phone || "-"}
-        </p>
+          <p>
+            <strong>Phone:</strong>{" "}
+            {formData.personal.phone || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Email:</strong>{" "}
-          {formData.personal.email || "-"}
-        </p>
+          <p>
+            <strong>Email:</strong>{" "}
+            {formData.personal.email || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Address:</strong>{" "}
-          {formData.personal.address || "-"}
-        </p>
+          <p>
+            <strong>Address:</strong>{" "}
+            {formData.personal.address || "-"}
+          </p>
+
+
+        </div>
 
 
       </ReviewSection>
 
-
-
-
-
-
-
-
-
-      {/* Next Of Kin */}
+            {/* Next Of Kin Information */}
 
 
       <ReviewSection title="Next Of Kin">
@@ -299,41 +294,53 @@ function ReviewStep({
 
         <UsersRound
           className="text-[#0F5B3A]"
-          size={26}
+          size={22}
         />
 
 
 
-        <p>
-          <strong>Name:</strong>{" "}
-          {formData.nextOfKin.fullName || "-"}
-        </p>
+        <div className="space-y-2 text-sm md:text-base">
+
+
+          <p>
+            <strong>Name:</strong>{" "}
+            {formData.nextOfKin.fullName || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Relationship:</strong>{" "}
-          {formData.nextOfKin.relationship || "-"}
-        </p>
+          <p>
+            <strong>Relationship:</strong>{" "}
+            {formData.nextOfKin.relationship || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Phone:</strong>{" "}
-          {formData.nextOfKin.phone || "-"}
-        </p>
+          <p>
+            <strong>Phone:</strong>{" "}
+            {formData.nextOfKin.phone || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>Email:</strong>{" "}
-          {formData.nextOfKin.email || "-"}
-        </p>
+          <p>
+            <strong>Email:</strong>{" "}
+            {formData.nextOfKin.email || "-"}
+          </p>
 
+
+
+          <p>
+            <strong>Address:</strong>{" "}
+            {formData.nextOfKin.address || "-"}
+          </p>
+
+
+
+        </div>
 
 
       </ReviewSection>
-
 
 
 
@@ -345,28 +352,64 @@ function ReviewStep({
       {/* Identification */}
 
 
-      <ReviewSection title="Identification">
+      <ReviewSection title="Identification Verification">
 
 
         <CreditCard
           className="text-[#0F5B3A]"
-          size={26}
+          size={22}
         />
 
 
 
-        <p>
-          <strong>ID Type:</strong>{" "}
-          {formData.identification.idType || "-"}
-        </p>
+        <div className="space-y-2 text-sm md:text-base">
+
+
+          <p>
+            <strong>ID Type:</strong>{" "}
+            {formData.identification.idType || "-"}
+          </p>
 
 
 
-        <p>
-          <strong>ID Number:</strong>{" "}
-          {formData.identification.idNumber || "-"}
-        </p>
+          <p>
+            <strong>ID Number:</strong>{" "}
+            {formData.identification.idNumber || "-"}
+          </p>
 
+
+
+          <p>
+            <strong>Passport:</strong>{" "}
+
+            {
+              formData.identification.passport
+              ?
+              "Uploaded Successfully"
+              :
+              "Not Uploaded"
+            }
+
+          </p>
+
+
+
+          <p>
+            <strong>ID Document:</strong>{" "}
+
+            {
+              formData.identification.idCard
+              ?
+              "Uploaded Successfully"
+              :
+              "Not Uploaded"
+            }
+
+          </p>
+
+
+
+        </div>
 
 
       </ReviewSection>
@@ -387,40 +430,40 @@ function ReviewStep({
 
         <PenLine
           className="text-[#0F5B3A]"
-          size={26}
+          size={22}
         />
 
 
 
         {
+
           formData.signature ? (
 
             <img
-
               src={formData.signature}
-
-              alt="Signature"
-
+              alt="Digital Signature"
               className="
-                h-32
+                h-24
+                md:h-32
                 rounded-xl
                 border
                 bg-white
-                p-3
+                p-2
               "
-
             />
 
           ) : (
 
-            <p className="text-gray-500">
+            <p className="text-gray-500 text-sm">
 
               No signature added
 
             </p>
 
           )
+
         }
+
 
 
       </ReviewSection>
@@ -438,11 +481,11 @@ function ReviewStep({
 
       <div
         className="
-          rounded-3xl
+          rounded-2xl
           bg-[#ECF8F2]
           border
           border-green-100
-          p-6
+          p-4
         "
       >
 
@@ -451,11 +494,12 @@ function ReviewStep({
         <label
           className="
             flex
-            gap-4
+            gap-3
             items-start
             cursor-pointer
           "
         >
+
 
 
           <input
@@ -470,8 +514,8 @@ function ReviewStep({
 
             className="
               mt-1
-              w-5
-              h-5
+              w-4
+              h-4
               accent-[#0F5B3A]
             "
 
@@ -481,8 +525,10 @@ function ReviewStep({
 
           <span
             className="
-              text-gray-700
-              leading-7
+              text-gray-600
+              text-xs
+              md:text-sm
+              leading-5
             "
           >
 
@@ -493,26 +539,33 @@ function ReviewStep({
           </span>
 
 
+
         </label>
+
+
 
 
 
         <div
           className="
-            mt-5
+            mt-4
             flex
             items-center
-            gap-3
+            gap-2
             text-[#0F5B3A]
+            text-xs
+            md:text-sm
           "
         >
 
+
           <ShieldCheck
-            size={20}
+            size={18}
           />
 
 
           Your application information is protected.
+
 
         </div>
 
@@ -536,20 +589,30 @@ function ReviewStep({
         className="
           flex
           justify-between
-          gap-5
+          gap-3
         "
       >
 
 
 
+
         <Button
+
           onClick={prevStep}
+
         >
 
-          <span className="flex items-center gap-2">
+          <span
+            className="
+              flex
+              items-center
+              gap-1
+              text-sm
+            "
+          >
 
             <ArrowLeft
-              size={18}
+              size={16}
             />
 
             Back
@@ -563,6 +626,8 @@ function ReviewStep({
 
 
 
+
+
         <Button
 
           onClick={nextStep}
@@ -571,12 +636,21 @@ function ReviewStep({
 
         >
 
-          <span className="flex items-center gap-2">
+
+          <span
+            className="
+              flex
+              items-center
+              gap-1
+              text-sm
+            "
+          >
 
             Continue
 
+
             <ArrowRight
-              size={18}
+              size={16}
             />
 
           </span>

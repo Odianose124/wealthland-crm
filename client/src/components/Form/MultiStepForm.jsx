@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 import {
   Building2,
@@ -23,61 +24,88 @@ import SuccessStep from "./Steps/SuccessStep";
 
 
 
+
 function MultiStepForm() {
 
 
-  const [step, setStep] = useState(1);
+  const [step,setStep] = useState(1);
 
 
 
-  const [formData, setFormData] = useState({
+  const defaultForm = {
 
-    property: {
-      estate: "",
-      plotType: "",
-      plotSize: "",
-      plots: 1,
-      payment: "",
-      paymentPlan: "",
+
+    property:{
+      estate:"",
+      plotType:"",
+      plotSize:"",
+      plots:1,
+      payment:"",
+      paymentPlan:"",
     },
 
 
-    personal: {
-      title: "",
-      surname: "",
-      firstName: "",
-      otherName: "",
-      gender: "",
-      dob: "",
-      maritalStatus: "",
-      occupation: "",
-      nationality: "Nigerian",
-      stateOfOrigin: "",
-      address: "",
-      phone: "",
-      email: "",
+
+    personal:{
+      title:"",
+      surname:"",
+      firstName:"",
+      otherName:"",
+      gender:"",
+      dob:"",
+      maritalStatus:"",
+      occupation:"",
+      nationality:"Nigerian",
+      stateOfOrigin:"",
+      address:"",
+      phone:"",
+      email:"",
     },
 
 
-    nextOfKin: {
-      fullName: "",
-      relationship: "",
-      phone: "",
-      email: "",
-      address: "",
-      occupation: "",
+
+    nextOfKin:{
+      fullName:"",
+      relationship:"",
+      phone:"",
+      email:"",
+      address:"",
+      occupation:"",
     },
 
 
-    identification: {
-      idType: "",
-      idNumber: "",
-      passport: null,
-      idCard: null,
+
+    identification:{
+      idType:"",
+      idNumber:"",
+      passport:null,
+      idCard:null,
     },
 
 
-    signature: null,
+
+    signature:null,
+
+  };
+
+
+
+
+
+
+  const [formData,setFormData] = useState(()=>{
+
+
+    const saved =
+      localStorage.getItem("wealthland_subscription");
+
+
+    return saved
+      ?
+      JSON.parse(saved)
+      :
+      defaultForm;
+
 
   });
 
@@ -85,55 +113,88 @@ function MultiStepForm() {
 
 
 
+
+
+  /*
+    AUTO SAVE FORM
+  */
+
+
+  useEffect(()=>{
+
+
+    localStorage.setItem(
+      "wealthland_subscription",
+      JSON.stringify(formData)
+    );
+
+
+  },[formData]);
+
+
+
+
+
+
+
   const steps = [
+
 
     {
       number:1,
       title:"Property",
-      icon:Building2
+      icon:Building2,
     },
+
 
     {
       number:2,
       title:"Personal",
-      icon:UserRound
+      icon:UserRound,
     },
+
 
     {
       number:3,
       title:"Next Of Kin",
-      icon:UsersRound
+      icon:UsersRound,
     },
+
 
     {
       number:4,
       title:"Identification",
-      icon:CreditCard
+      icon:CreditCard,
     },
+
 
     {
       number:5,
       title:"Signature",
-      icon:PenLine
+      icon:PenLine,
     },
+
 
     {
       number:6,
       title:"Review",
-      icon:ClipboardCheck
+      icon:ClipboardCheck,
     },
+
 
     {
       number:7,
       title:"Submit",
-      icon:Send
+      icon:Send,
     },
+
 
     {
       number:8,
       title:"Completed",
-      icon:CheckCircle2
+      icon:CheckCircle2,
     },
+
 
   ];
 
@@ -143,22 +204,14 @@ function MultiStepForm() {
 
 
 
-  const nextStep = () => {
+
+  const nextStep = ()=>{
+
 
     setStep((prev)=>
-      Math.min(prev + 1, 8)
+      Math.min(prev + 1,8)
     );
 
-  };
-
-
-
-
-  const prevStep = () => {
-
-    setStep((prev)=>
-      Math.max(prev - 1, 1)
-    );
 
   };
 
@@ -166,7 +219,26 @@ function MultiStepForm() {
 
 
 
-  const progress = (step / 8) * 100;
+
+  const prevStep = ()=>{
+
+
+    setStep((prev)=>
+      Math.max(prev - 1,1)
+    );
+
+
+  };
+
+
+
+
+
+
+  const progress =
+    Math.round((step / steps.length) * 100);
+
+
 
 
 
@@ -174,12 +246,15 @@ function MultiStepForm() {
 
   return (
 
+
     <div
       className="
         bg-white
-        rounded-[40px]
+        rounded-3xl
+        md:rounded-[40px]
         shadow-2xl
-        p-5
+        p-3
+        sm:p-5
         md:p-10
       "
     >
@@ -187,13 +262,10 @@ function MultiStepForm() {
 
 
 
+      {/* HEADER */}
 
 
-      {/* Progress Header */}
-
-
-
-      <div className="mb-10">
+      <div className="mb-8">
 
 
 
@@ -207,12 +279,14 @@ function MultiStepForm() {
         >
 
 
+
           <div>
 
 
             <h2
               className="
-                text-2xl
+                text-xl
+                md:text-3xl
                 font-extrabold
                 text-[#0A472D]
               "
@@ -223,7 +297,14 @@ function MultiStepForm() {
             </h2>
 
 
-            <p className="text-gray-500 mt-1">
+
+            <p
+              className="
+                text-gray-500
+                text-sm
+                mt-1
+              "
+            >
 
               Complete your application step by step
 
@@ -235,36 +316,43 @@ function MultiStepForm() {
 
 
 
+
           <div
             className="
               text-right
             "
           >
 
-            <p className="
-              text-sm
-              text-gray-500
-            ">
+
+            <p
+              className="
+                text-xs
+                text-gray-500
+              "
+            >
 
               Progress
 
             </p>
 
 
+
             <p
               className="
-                text-xl
+                text-lg
+                md:text-2xl
                 font-bold
                 text-[#0F5B3A]
               "
             >
 
-              {Math.round(progress)}%
+              {progress}%
 
             </p>
 
 
           </div>
+
 
 
         </div>
@@ -274,50 +362,56 @@ function MultiStepForm() {
 
 
 
-
-        {/* Desktop Step Indicator */}
-
+        {/* DESKTOP TIMELINE */}
 
 
         <div
           className="
             hidden
             md:flex
-            justify-between
-            gap-2
+            items-start
           "
         >
 
 
 
-          {steps.map((item)=>
+          {steps.map((item,index)=>{
 
-            {
 
-              const Icon=item.icon;
+            const Icon = item.icon;
 
-              return (
+
+            return (
+
+              <div
+                key={item.number}
+                className="
+                  flex
+                  items-center
+                  flex-1
+                "
+              >
+
 
                 <div
-                  key={item.number}
                   className="
                     flex
                     flex-col
                     items-center
-                    flex-1
+                    w-full
                   "
                 >
 
 
                   <div
                     className={`
-                      w-12
-                      h-12
+                      w-11
+                      h-11
                       rounded-full
                       flex
                       items-center
                       justify-center
-                      transition
+                      transition-all
                       ${
                         step >= item.number
                         ?
@@ -328,27 +422,21 @@ function MultiStepForm() {
                     `}
                   >
 
-                    <Icon
-                      size={20}
-                    />
+
+                    <Icon size={18}/>
+
 
                   </div>
 
 
 
                   <span
-                    className={`
-                      text-xs
+                    className="
+                      text-[11px]
                       mt-2
                       font-semibold
-                      ${
-                        step >= item.number
-                        ?
-                        "text-[#0F5B3A]"
-                        :
-                        "text-gray-400"
-                      }
-                    `}
+                      text-center
+                    "
                   >
 
                     {item.title}
@@ -358,45 +446,87 @@ function MultiStepForm() {
 
                 </div>
 
-              )
 
-            }
 
-          )}
 
+
+                {index !== steps.length-1 && (
+
+                  <div
+                    className={`
+                      h-[3px]
+                      flex-1
+                      mx-2
+                      ${
+                        step > item.number
+                        ?
+                        "bg-[#0F5B3A]"
+                        :
+                        "bg-gray-200"
+                      }
+                    `}
+                  />
+
+                )}
+
+
+              </div>
+
+
+            );
+
+
+          })}
 
 
         </div>
 
+                {/* MOBILE PROGRESS */}
 
 
+        <div
+          className="
+            md:hidden
+            mt-6
+          "
+        >
 
-
-
-        {/* Mobile Progress */}
-
-
-        <div className="
-          md:hidden
-        ">
 
 
           <div
             className="
               flex
               justify-between
-              text-sm
+              items-center
               mb-3
             "
           >
 
-            <span>
-              Step {step} of 8
+
+            <span
+              className="
+                text-xs
+                font-semibold
+                text-gray-500
+              "
+            >
+
+              Step {step} of {steps.length}
+
             </span>
 
 
-            <span>
+
+            <span
+              className="
+                text-xs
+                font-bold
+                text-[#0F5B3A]
+              "
+            >
+
               {steps[step-1].title}
+
             </span>
 
 
@@ -404,32 +534,46 @@ function MultiStepForm() {
 
 
 
+
+
           <div
             className="
-              h-3
+              h-2
               bg-gray-200
               rounded-full
               overflow-hidden
             "
           >
 
-            <div
+
+            <motion.div
+
+              initial={{
+                width:0
+              }}
+
+              animate={{
+                width:`${progress}%`
+              }}
+
+              transition={{
+                duration:0.5
+              }}
+
               className="
                 h-full
                 bg-[#0F5B3A]
-                transition-all
               "
-              style={{
-                width:`${progress}%`
-              }}
+
             />
+
 
 
           </div>
 
 
-        </div>
 
+        </div>
 
 
 
@@ -443,154 +587,225 @@ function MultiStepForm() {
 
 
 
-      {/* Steps */}
+      {/* STEP CONTENT */}
 
 
 
-      {step === 1 && (
+      <AnimatePresence mode="wait">
 
-        <PropertyStep
 
-          nextStep={nextStep}
+        <motion.div
 
-          formData={formData}
+          key={step}
 
-          setFormData={setFormData}
 
-        />
+          initial={{
+            opacity:0,
+            x:40
+          }}
 
-      )}
 
+          animate={{
+            opacity:1,
+            x:0
+          }}
 
 
+          exit={{
+            opacity:0,
+            x:-40
+          }}
 
-      {step === 2 && (
 
-        <PersonalStep
+          transition={{
+            duration:0.3
+          }}
 
-          nextStep={nextStep}
+        >
 
-          prevStep={prevStep}
 
-          formData={formData}
 
-          setFormData={setFormData}
 
-        />
 
-      )}
 
+          {step === 1 && (
 
+            <PropertyStep
 
+              nextStep={nextStep}
 
-      {step === 3 && (
+              formData={formData}
 
-        <NextOfKinStep
+              setFormData={setFormData}
 
-          nextStep={nextStep}
+            />
 
-          prevStep={prevStep}
+          )}
 
-          formData={formData}
 
-          setFormData={setFormData}
 
-        />
 
-      )}
 
 
+          {step === 2 && (
 
+            <PersonalStep
 
-      {step === 4 && (
+              nextStep={nextStep}
 
-        <IdentificationStep
+              prevStep={prevStep}
 
-          nextStep={nextStep}
+              formData={formData}
 
-          prevStep={prevStep}
+              setFormData={setFormData}
 
-          formData={formData}
+            />
 
-          setFormData={setFormData}
+          )}
 
-        />
 
-      )}
 
 
 
 
-      {step === 5 && (
+          {step === 3 && (
 
-        <SignatureStep
+            <NextOfKinStep
 
-          nextStep={nextStep}
+              nextStep={nextStep}
 
-          prevStep={prevStep}
+              prevStep={prevStep}
 
-          formData={formData}
+              formData={formData}
 
-          setFormData={setFormData}
+              setFormData={setFormData}
 
-        />
+            />
 
-      )}
+          )}
 
 
 
 
-      {step === 6 && (
 
-        <ReviewStep
 
-          nextStep={nextStep}
 
-          prevStep={prevStep}
+          {step === 4 && (
 
-          formData={formData}
+            <IdentificationStep
 
-        />
+              nextStep={nextStep}
 
-      )}
+              prevStep={prevStep}
 
+              formData={formData}
 
+              setFormData={setFormData}
 
+            />
 
-      {step === 7 && (
+          )}
 
-        <SubmitStep
 
-          prevStep={prevStep}
 
-          nextStep={nextStep}
 
-          formData={formData}
 
-        />
 
-      )}
 
+          {step === 5 && (
 
+            <SignatureStep
 
+              nextStep={nextStep}
 
-      {step === 8 && (
+              prevStep={prevStep}
 
-        <SuccessStep
+              formData={formData}
 
-          formData={formData}
+              setFormData={setFormData}
 
-        />
+            />
 
-      )}
+          )}
+
+
+
+
+
+
+
+
+          {step === 6 && (
+
+            <ReviewStep
+
+              nextStep={nextStep}
+
+              prevStep={prevStep}
+
+              formData={formData}
+
+            />
+
+          )}
+
+
+
+
+
+
+
+          {step === 7 && (
+
+            <SubmitStep
+
+              nextStep={nextStep}
+
+              prevStep={prevStep}
+
+              formData={formData}
+
+            />
+
+          )}
+
+
+
+
+
+
+
+          {step === 8 && (
+
+            <SuccessStep
+
+              formData={formData}
+
+            />
+
+          )}
+
+
+
+
+
+
+        </motion.div>
+
+
+      </AnimatePresence>
+
+
 
 
 
     </div>
 
+
   );
 
 }
+
 
 
 export default MultiStepForm;

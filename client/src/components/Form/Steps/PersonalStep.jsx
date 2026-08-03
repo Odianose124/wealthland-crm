@@ -32,46 +32,36 @@ function PersonalStep({
 
   return (
 
-    <section className="mt-12 space-y-8">
-
-
+    <section className="mt-6 space-y-6">
 
 
 
       {/* Header */}
 
-
       <div
         className="
-          rounded-[35px]
-          bg-gradient-to-br
-          from-[#0F5B3A]
-          to-[#0A472D]
-          p-8
-          md:p-10
-          text-white
-          shadow-xl
+          mb-5
         "
       >
-
 
 
         <div
           className="
             flex
             items-center
-            gap-4
-            mb-5
+            gap-3
           "
         >
 
 
           <div
             className="
-              w-14
-              h-14
-              rounded-2xl
-              bg-white/20
+              w-9
+              h-9
+              md:w-11
+              md:h-11
+              rounded-xl
+              bg-[#ECF8F2]
               flex
               items-center
               justify-center
@@ -79,7 +69,12 @@ function PersonalStep({
           >
 
             <UserRound
-              size={30}
+              size={18}
+              className="
+                text-[#0F5B3A]
+                md:w-5
+                md:h-5
+              "
             />
 
           </div>
@@ -92,9 +87,10 @@ function PersonalStep({
 
             <h1
               className="
-                text-3xl
-                md:text-4xl
+                text-xl
+                md:text-2xl
                 font-extrabold
+                text-[#0A472D]
               "
             >
 
@@ -103,9 +99,13 @@ function PersonalStep({
             </h1>
 
 
+
+
             <p
               className="
-                text-green-100
+                text-gray-500
+                text-xs
+                md:text-sm
                 mt-1
               "
             >
@@ -118,7 +118,9 @@ function PersonalStep({
           </div>
 
 
+
         </div>
+
 
 
 
@@ -126,16 +128,15 @@ function PersonalStep({
 
         <p
           className="
-            text-green-100
-            leading-8
-            max-w-3xl
+            text-gray-500
+            text-xs
+            md:text-sm
+            mt-3
+            leading-5
           "
         >
 
-          Complete your personal profile details below.
-          This information will be used for your official
-          Wealthland Estate subscription records and ownership
-          documentation.
+          Provide your personal information
 
         </p>
 
@@ -149,120 +150,171 @@ function PersonalStep({
 
 
 
-      {/* Personal Form */}
 
+
+      {/* Personal Form */}
 
 
       <div
         className="
           bg-white
-          rounded-[35px]
+          rounded-[25px]
           border
           border-gray-200
           shadow-lg
-          p-6
-          md:p-10
+          p-3
+          md:p-6
+          space-y-5
         "
       >
 
 
 
+        {/* Title */}
+
         <TitleSelector
-
           formData={formData}
-
           setFormData={setFormData}
-
         />
 
 
+
+
+
+        {/* Names */}
 
         <NameFields
-
           formData={formData}
-
           setFormData={setFormData}
-
         />
 
 
 
-        <GenderSelector
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
 
 
 
-        <DateOfBirth
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
 
 
 
-        <MaritalStatus
+        {/* Gender + DOB */}
 
-          formData={formData}
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-2
+          "
+        >
 
-          setFormData={setFormData}
-
-        />
-
-
-
-        <OccupationField
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
+          <GenderSelector
+            formData={formData}
+            setFormData={setFormData}
+          />
 
 
+          <DateOfBirth
+            formData={formData}
+            setFormData={setFormData}
+          />
 
-        <NationalityField
 
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
+        </div>
 
 
 
-        <StateOfOrigin
-
-          formData={formData}
-
-          setFormData={setFormData}
-
-        />
 
 
+
+
+
+
+        {/* Marital + Occupation */}
+
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-2
+          "
+        >
+
+          <MaritalStatus
+            formData={formData}
+            setFormData={setFormData}
+          />
+
+
+          <OccupationField
+            formData={formData}
+            setFormData={setFormData}
+          />
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        {/* Nationality + State */}
+
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-2
+          "
+        >
+
+          <NationalityField
+            formData={formData}
+            setFormData={setFormData}
+          />
+
+
+
+          <StateOfOrigin
+            formData={formData}
+            setFormData={setFormData}
+          />
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        {/* Contact */}
 
         <ContactDetails
-
           formData={formData}
-
           setFormData={setFormData}
-
         />
 
 
 
+
+
+
+
+
+
+
+
+        {/* Address */}
+
         <AddressField
-
           formData={formData}
-
           setFormData={setFormData}
-
         />
 
 
@@ -276,32 +328,29 @@ function PersonalStep({
 
 
 
-      {/* Privacy Notice */}
 
+      {/* Security Notice */}
 
 
       <div
         className="
-          rounded-3xl
+          rounded-2xl
           bg-[#ECF8F2]
           border
           border-green-100
-          p-6
+          p-4
           flex
-          gap-4
+          gap-3
         "
       >
 
 
         <ShieldCheck
-
-          size={28}
-
+          size={22}
           className="
             text-[#0F5B3A]
-            mt-1
+            flex-shrink-0
           "
-
         />
 
 
@@ -313,6 +362,8 @@ function PersonalStep({
             className="
               font-bold
               text-[#0A472D]
+              text-xs
+              md:text-sm
             "
           >
 
@@ -326,8 +377,10 @@ function PersonalStep({
           <p
             className="
               text-gray-600
-              mt-2
-              leading-7
+              text-xs
+              md:text-sm
+              mt-1
+              leading-5
             "
           >
 
@@ -338,10 +391,13 @@ function PersonalStep({
           </p>
 
 
+
         </div>
 
 
+
       </div>
+
 
 
 
@@ -353,37 +409,32 @@ function PersonalStep({
       {/* Navigation */}
 
 
-
       <div
         className="
           flex
           justify-between
-          gap-5
+          gap-3
         "
       >
 
 
 
-
         <Button
-
           onClick={prevStep}
-
         >
 
           <span
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
-            <ArrowLeft
-              size={18}
-            />
+            <ArrowLeft size={16}/>
 
             Back
+
 
           </span>
 
@@ -395,10 +446,10 @@ function PersonalStep({
 
 
 
+
+
         <Button
-
           onClick={nextStep}
-
         >
 
 
@@ -406,16 +457,14 @@ function PersonalStep({
             className="
               flex
               items-center
-              gap-2
+              gap-1
             "
           >
 
             Continue
 
+            <ArrowRight size={16}/>
 
-            <ArrowRight
-              size={18}
-            />
 
           </span>
 
@@ -424,10 +473,7 @@ function PersonalStep({
 
 
 
-
-
       </div>
-
 
 
 

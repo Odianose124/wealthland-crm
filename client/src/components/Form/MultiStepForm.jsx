@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   Send,
   CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
 
@@ -25,10 +26,15 @@ import SuccessStep from "./Steps/SuccessStep";
 
 
 
+
 function MultiStepForm() {
 
 
+
   const [step,setStep] = useState(1);
+
+
+  const [error,setError] = useState("");
 
 
 
@@ -86,7 +92,9 @@ function MultiStepForm() {
 
     signature:null,
 
+
   };
+
 
 
 
@@ -97,7 +105,9 @@ function MultiStepForm() {
 
 
     const saved =
-      localStorage.getItem("wealthland_subscription");
+      localStorage.getItem(
+        "wealthland_subscription"
+      );
 
 
     return saved
@@ -116,7 +126,7 @@ function MultiStepForm() {
 
 
   /*
-    AUTO SAVE FORM
+      AUTO SAVE
   */
 
 
@@ -137,7 +147,273 @@ function MultiStepForm() {
 
 
 
-  const steps = [
+
+
+  /*
+      VALIDATION SYSTEM
+  */
+
+
+  const validateStep = ()=>{
+
+
+    setError("");
+
+
+
+    // PROPERTY VALIDATION
+
+    if(step === 1){
+
+
+      const property =
+        formData.property;
+
+
+
+      if(
+        !property.estate ||
+        !property.plotType ||
+        !property.plotSize ||
+        !property.payment
+      ){
+
+        setError(
+          "Please complete all property information before continuing."
+        );
+
+
+        return false;
+
+      }
+
+
+
+      if(
+        property.payment === "Installment" &&
+        !property.paymentPlan
+      ){
+
+        setError(
+          "Please select your installment payment plan."
+        );
+
+
+        return false;
+
+      }
+
+
+    }
+
+
+
+
+
+
+
+    // PERSONAL VALIDATION
+
+
+    if(step === 2){
+
+
+      const personal =
+        formData.personal;
+
+
+
+      if(
+        !personal.title ||
+        !personal.firstName ||
+        !personal.surname ||
+        !personal.gender ||
+        !personal.dob ||
+        !personal.phone ||
+        !personal.email ||
+        !personal.address
+      ){
+
+
+        setError(
+          "Please complete your personal information."
+        );
+
+
+        return false;
+
+
+      }
+
+
+    }
+
+
+
+
+
+
+    // NEXT OF KIN VALIDATION
+
+
+    if(step === 3){
+
+
+      const kin =
+        formData.nextOfKin;
+
+
+
+      if(
+        !kin.fullName ||
+        !kin.relationship ||
+        !kin.phone
+      ){
+
+
+        setError(
+          "Please complete your next of kin information."
+        );
+
+
+        return false;
+
+
+      }
+
+
+    }
+
+
+
+
+
+
+
+    // IDENTIFICATION VALIDATION
+
+
+    if(step === 4){
+
+
+      const id =
+        formData.identification;
+
+
+
+      if(
+        !id.idType ||
+        !id.idNumber ||
+        !id.passport ||
+        !id.idCard
+      ){
+
+
+        setError(
+          "Please upload and complete your identification details."
+        );
+
+
+        return false;
+
+
+      }
+
+
+    }
+
+
+
+
+
+
+
+    // SIGNATURE VALIDATION
+
+
+    if(step === 5){
+
+
+      if(!formData.signature){
+
+
+        setError(
+          "Please provide your digital signature before continuing."
+        );
+
+
+        return false;
+
+
+      }
+
+
+    }
+
+
+
+
+    return true;
+
+
+  };
+
+
+
+
+
+
+
+  const nextStep = ()=>{
+
+
+    if(!validateStep()){
+
+      return;
+
+    }
+
+
+
+    setStep((prev)=>
+      Math.min(prev + 1,8)
+    );
+
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+
+  };
+
+
+
+
+
+
+  const prevStep = ()=>{
+
+
+    setError("");
+
+
+
+    setStep((prev)=>
+      Math.max(prev - 1,1)
+    );
+
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+
+
+  };
+
+    const steps = [
 
 
     {
@@ -203,40 +479,10 @@ function MultiStepForm() {
 
 
 
-
-
-  const nextStep = ()=>{
-
-
-    setStep((prev)=>
-      Math.min(prev + 1,8)
-    );
-
-
-  };
-
-
-
-
-
-
-  const prevStep = ()=>{
-
-
-    setStep((prev)=>
-      Math.max(prev - 1,1)
-    );
-
-
-  };
-
-
-
-
-
-
   const progress =
-    Math.round((step / steps.length) * 100);
+    Math.round(
+      (step / steps.length) * 100
+    );
 
 
 
@@ -258,6 +504,8 @@ function MultiStepForm() {
         md:p-10
       "
     >
+
+
 
 
 
@@ -317,6 +565,7 @@ function MultiStepForm() {
 
 
 
+
           <div
             className="
               text-right
@@ -354,8 +603,66 @@ function MultiStepForm() {
           </div>
 
 
-
         </div>
+
+
+
+
+
+
+
+
+
+        {/* ERROR MESSAGE */}
+
+
+        {
+          error && (
+
+            <motion.div
+
+              initial={{
+                opacity:0,
+                y:-10
+              }}
+
+              animate={{
+                opacity:1,
+                y:0
+              }}
+
+              className="
+                mb-6
+                flex
+                items-center
+                gap-3
+                bg-red-50
+                border
+                border-red-200
+                text-red-600
+                rounded-xl
+                p-4
+                text-sm
+              "
+
+            >
+
+              <AlertCircle
+                size={20}
+              />
+
+
+              {error}
+
+
+            </motion.div>
+
+
+          )
+        }
+
+
+
 
 
 
@@ -375,131 +682,168 @@ function MultiStepForm() {
 
 
 
-          {steps.map((item,index)=>{
+          {
+            steps.map((item,index)=>{
 
 
-            const Icon = item.icon;
+              const Icon =
+                item.icon;
 
 
-            return (
 
-              <div
-                key={item.number}
-                className="
-                  flex
-                  items-center
-                  flex-1
-                "
-              >
+              return (
 
 
                 <div
+
+                  key={item.number}
+
                   className="
                     flex
-                    flex-col
                     items-center
-                    w-full
+                    flex-1
                   "
+
                 >
 
 
+
                   <div
-                    className={`
-                      w-11
-                      h-11
-                      rounded-full
+                    className="
                       flex
+                      flex-col
                       items-center
-                      justify-center
-                      transition-all
-                      ${
-                        step >= item.number
-                        ?
-                        "bg-[#0F5B3A] text-white"
-                        :
-                        "bg-gray-200 text-gray-400"
-                      }
-                    `}
+                      w-full
+                    "
                   >
 
 
-                    <Icon size={18}/>
+
+
+                    <div
+
+                      className={`
+                        w-11
+                        h-11
+                        rounded-full
+                        flex
+                        items-center
+                        justify-center
+                        transition-all
+                        ${
+                          step >= item.number
+                          ?
+                          "bg-[#0F5B3A] text-white"
+                          :
+                          "bg-gray-200 text-gray-400"
+                        }
+                      `}
+
+                    >
+
+
+                      <Icon size={18}/>
+
+
+                    </div>
+
+
+
+
+
+                    <span
+                      className="
+                        text-[11px]
+                        mt-2
+                        font-semibold
+                        text-center
+                      "
+                    >
+
+                      {item.title}
+
+                    </span>
+
 
 
                   </div>
 
 
 
-                  <span
-                    className="
-                      text-[11px]
-                      mt-2
-                      font-semibold
-                      text-center
-                    "
-                  >
 
-                    {item.title}
 
-                  </span>
+
+
+                  {
+                    index !== steps.length - 1 && (
+
+                      <div
+
+                        className={`
+                          h-[3px]
+                          flex-1
+                          mx-2
+                          ${
+                            step > item.number
+                            ?
+                            "bg-[#0F5B3A]"
+                            :
+                            "bg-gray-200"
+                          }
+                        `}
+
+                      />
+
+                    )
+                  }
+
 
 
                 </div>
 
 
+              );
 
 
+            })
+          }
 
-                {index !== steps.length-1 && (
-
-                  <div
-                    className={`
-                      h-[3px]
-                      flex-1
-                      mx-2
-                      ${
-                        step > item.number
-                        ?
-                        "bg-[#0F5B3A]"
-                        :
-                        "bg-gray-200"
-                      }
-                    `}
-                  />
-
-                )}
-
-
-              </div>
-
-
-            );
-
-
-          })}
 
 
         </div>
 
-                {/* MOBILE PROGRESS */}
+
+
+
+
+
+
+
+
+        {/* MOBILE PROGRESS */}
+
 
 
         <div
+
           className="
             md:hidden
             mt-6
           "
+
         >
 
 
 
           <div
+
             className="
               flex
               justify-between
               items-center
               mb-3
             "
+
           >
 
 
@@ -517,6 +861,7 @@ function MultiStepForm() {
 
 
 
+
             <span
               className="
                 text-xs
@@ -530,27 +875,27 @@ function MultiStepForm() {
             </span>
 
 
+
           </div>
 
 
 
 
 
+
           <div
+
             className="
               h-2
               bg-gray-200
               rounded-full
               overflow-hidden
             "
+
           >
 
 
             <motion.div
-
-              initial={{
-                width:0
-              }}
 
               animate={{
                 width:`${progress}%`
@@ -577,6 +922,8 @@ function MultiStepForm() {
 
 
 
+
+
       </div>
 
 
@@ -595,6 +942,7 @@ function MultiStepForm() {
 
 
         <motion.div
+
 
           key={step}
 
@@ -620,6 +968,7 @@ function MultiStepForm() {
           transition={{
             duration:0.3
           }}
+
 
         >
 
@@ -647,6 +996,7 @@ function MultiStepForm() {
 
 
 
+
           {step === 2 && (
 
             <PersonalStep
@@ -662,6 +1012,7 @@ function MultiStepForm() {
             />
 
           )}
+
 
 
 
@@ -734,7 +1085,6 @@ function MultiStepForm() {
 
 
 
-
           {step === 6 && (
 
             <ReviewStep
@@ -793,7 +1143,10 @@ function MultiStepForm() {
         </motion.div>
 
 
+
       </AnimatePresence>
+
+
 
 
 
@@ -804,7 +1157,9 @@ function MultiStepForm() {
 
   );
 
+
 }
+
 
 
 

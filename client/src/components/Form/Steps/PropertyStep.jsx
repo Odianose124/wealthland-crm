@@ -29,117 +29,46 @@ function PropertyStep({
     <section
       className="
         mt-8
-        space-y-8
+        space-y-6
       "
     >
 
 
 
 
+
       {/* Header */}
 
-
       <div
-
         className="
-          rounded-[35px]
-          bg-gradient-to-br
-          from-[#0F5B3A]
-          to-[#0A472D]
-          p-6
-          md:p-10
-          text-white
-          shadow-xl
+          flex
+          items-center
+          gap-3
+          px-2
         "
-
       >
 
 
 
         <div
           className="
+            w-11
+            h-11
+            md:w-12
+            md:h-12
+            rounded-2xl
+            bg-[#ECF8F2]
             flex
             items-center
-            gap-4
-            mb-5
+            justify-center
+            flex-shrink-0
           "
         >
 
-
-
-          <div
-            className="
-              w-12
-              h-12
-              md:w-14
-              md:h-14
-              rounded-2xl
-              bg-white/20
-              flex
-              items-center
-              justify-center
-            "
-          >
-
-            <Building2
-              size={26}
-              className="md:w-8 md:h-8"
-            />
-
-          </div>
-
-
-
-
-          <div>
-
-
-            <p
-              className="
-                text-green-200
-                uppercase
-                tracking-[0.2em]
-                text-xs
-                font-bold
-              "
-            >
-
-              Step 1 of 8
-
-            </p>
-
-
-
-            <h1
-              className="
-                text-2xl
-                md:text-4xl
-                font-extrabold
-                mt-1
-              "
-            >
-
-              Property Information
-
-            </h1>
-
-
-            <p
-              className="
-                text-green-100
-                text-sm
-                mt-1
-              "
-            >
-
-              Choose your preferred estate and payment plan.
-
-            </p>
-
-
-          </div>
-
-
+          <Building2
+            size={24}
+            className="text-[#0F5B3A]"
+          />
 
         </div>
 
@@ -147,26 +76,62 @@ function PropertyStep({
 
 
 
-        <p
-          className="
-            text-green-100
-            leading-6
-            md:leading-8
-            text-sm
-            md:text-base
-            max-w-3xl
-          "
-        >
+        <div>
 
-          Select your estate, plot category, plot size and
-          payment option to begin your Wealthland Estate
-          ownership journey.
 
-        </p>
+          <p
+            className="
+              text-[#0F5B3A]
+              uppercase
+              tracking-[0.15em]
+              text-[10px]
+              md:text-xs
+              font-bold
+            "
+          >
 
+            Step 1 of 8
+
+          </p>
+
+
+
+
+          <h1
+            className="
+              text-xl
+              md:text-2xl
+              font-extrabold
+              text-[#0A472D]
+              mt-1
+            "
+          >
+
+            Property Information
+
+          </h1>
+
+
+
+
+          <p
+            className="
+              text-gray-500
+              text-sm
+              mt-1
+            "
+          >
+
+            Select your estate and payment preference.
+
+          </p>
+
+
+        </div>
 
 
       </div>
+
 
 
 
@@ -182,12 +147,12 @@ function PropertyStep({
 
         className="
           bg-white
-          rounded-[35px]
+          rounded-[30px]
           border
           border-gray-200
           shadow-lg
           p-4
-          md:p-10
+          md:p-8
           space-y-5
           md:space-y-8
         "
@@ -196,9 +161,6 @@ function PropertyStep({
 
 
 
-
-
-        {/* Estate */}
 
 
         <EstateSelector
@@ -214,8 +176,6 @@ function PropertyStep({
 
 
 
-        {/* Plot Type */}
-
 
         <PlotTypeSelector
 
@@ -229,8 +189,6 @@ function PropertyStep({
 
 
 
-
-        {/* Plot Size */}
 
 
         <PlotSizeSelector
@@ -247,9 +205,6 @@ function PropertyStep({
 
 
 
-        {/* Plot Quantity */}
-
-
         <PlotCounter
 
           formData={formData}
@@ -262,9 +217,6 @@ function PropertyStep({
 
 
 
-
-
-        {/* Payment */}
 
 
         <PaymentSelector
@@ -281,9 +233,6 @@ function PropertyStep({
 
 
 
-        {/* Installment */}
-
-
         <InstallmentSelector
 
           formData={formData}
@@ -298,8 +247,6 @@ function PropertyStep({
 
 
 
-        {/* Summary */}
-
 
         <SubscriptionSummary
 
@@ -313,18 +260,17 @@ function PropertyStep({
 
 
 
-        {/* Button */}
+        {/* Continue Button */}
 
 
         <div
-
           className="
             pt-5
             border-t
             border-gray-100
           "
-
         >
+
 
 
           <Button
@@ -344,9 +290,11 @@ function PropertyStep({
 
               Continue to Personal Details
 
+
               <ArrowRight
                 size={18}
               />
+
 
             </span>
 
@@ -356,7 +304,6 @@ function PropertyStep({
 
 
         </div>
-
 
 
 
